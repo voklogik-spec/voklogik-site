@@ -188,6 +188,21 @@ input,select{font:500 1.05rem "Bricolage Grotesque",sans-serif;color:var(--ink);
 .bubbles{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
 .bubble{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font:600 .95rem "Bricolage Grotesque",sans-serif;color:var(--ink)}
 .bubble[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bubbles .bubble[aria-pressed="true"]{background:#0F172A;border-color:#0F172A;color:#fff}
+.bubbles .bubble[aria-pressed="false"]{background:#fff;color:#0F172A;border-color:#CBD5E1}
+.bubbles .bubble{padding:7px 14px;font-size:.9rem}
+.upbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:48px;padding:8px 14px;margin:0 0 14px;border:1.5px dashed #9AA3B2;border-radius:10px;background:#F8FAFC}
+.upbar.over{border-color:#0EA5E9;background:#F0F9FF}
+.upbar .upt{flex:1;min-width:200px;font-size:.88rem;line-height:1.35;color:#0F172A}
+.upbar .upt .editlink{margin-left:8px;white-space:nowrap}
+.upbar .bubble{padding:7px 14px;font-size:.9rem}
+.upbar .aglist{flex-basis:100%;margin:0}
+.srccard{border:1px solid var(--line)!important;border-radius:10px;padding:14px 16px!important;margin-top:14px!important}
+.source.srccard:first-of-type{border:1px solid var(--line)!important}
+.srchd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}.srchd strong{font:700 1rem "Bricolage Grotesque",sans-serif}
+.srcsub{font:700 .95rem "Geist Mono",ui-monospace,monospace;color:var(--ink);margin-left:auto;padding-right:12px;white-space:nowrap}.srchd .srcsub{padding-right:0}
+.docbox.incbox{display:none}[id$="employmentTotal"]{display:none}
+.source>.grid:has([id$="wageAmt"]),.source>.grid:has([id$="retAmt"]){grid-template-columns:7fr 5fr}
 .source{border-top:1px solid var(--line);padding:18px 0 4px;margin-top:14px}
 .source:first-of-type{border-top:0;margin-top:0}
 .srctotal{font-size:.9rem;color:var(--muted);margin:10px 0 0}
@@ -298,15 +313,21 @@ input[type="checkbox"]{width:auto;padding:0;margin:0}
 .subpanel{border-top:1px solid var(--line);padding:16px 0 4px;margin-top:6px}
 .subtitle{font:700 1rem "Bricolage Grotesque",sans-serif;margin:0 0 6px}
 .yrow{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(var(--yc,2),minmax(0,1fr));gap:8px 10px;align-items:center;margin-bottom:8px}
+.yhead{position:sticky;top:0;z-index:2;background:var(--panel,#fff);padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .yhead span{font:700 .82rem "Bricolage Grotesque",sans-serif;color:var(--muted)}
 .rl{font-size:.92rem;color:var(--ink)}
 .yc .ycap{display:none}
 @media (max-width:640px){
-  .yrow{grid-template-columns:repeat(var(--yc,2),minmax(0,1fr))}
-  .yrow .rl{grid-column:1/-1;margin-bottom:-2px}
-  .yhead{display:none}
-  .yc .ycap{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+  .yrow{grid-template-columns:minmax(92px,1.25fr) repeat(var(--yc,2),minmax(0,1fr));gap:6px 8px}
+  .yrow .rl{font-size:.84rem;line-height:1.25}
+  .yrow input{padding-left:8px;padding-right:8px;font-size:.95rem}
 }
+.osum{display:none}.ocol .osum{display:block}.ocol .obody{display:none}.source.ocol{padding:12px 16px!important}
+.osl{display:flex;justify-content:space-between;align-items:center;gap:12px}.osa{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.osn{font:500 .72rem "Geist Mono",ui-monospace,monospace;color:var(--muted)}.osadr{font:700 1rem "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.osbadge{font:500 .7rem "Geist Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--muted);white-space:nowrap}
+.osr{display:flex;align-items:center;gap:12px;flex:none}.osnet{font:700 1rem "Geist Mono",ui-monospace,monospace;white-space:nowrap}.osnet.debt{color:var(--warn)}.osnet.inc{color:#15803D}
+.osk{font-size:.82rem;color:var(--muted);margin-top:4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 20px 4px}
 .btn{font:700 1rem "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;padding:11px 18px;border-radius:6px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--accent)}
 .btn:hover{background:var(--accent);color:var(--on-accent)}
@@ -426,7 +447,20 @@ footer{background:#030712!important;box-shadow:0 0 0 100vmax #030712!important;c
 input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1px solid #0EA5E9!important;outline-offset:0}
 .arow,.row,.arowhead,table.sched tbody tr,table.sched td,.stat{transition:background-color .12s ease}
 .arow:hover,.row:hover,table.sched tbody tr:hover,table.sched tbody tr:hover td,.stat:hover{background-color:#F0F9FF!important}
-</style><style>.rowflags b.no,.arowsub b.no,.arowsub .no{color:#0369A1!important}</style><style>@media screen{html.vk-simple #rowOwned,html.vk-simple #rowAssets,html.vk-simple #rowReserves,html.vk-simple #rowCash,html.vk-simple #rowLiq{display:none!important}}</style><script type="application/ld+json">
+html.vk-simple .uw{display:none!important}html:not(.vk-simple) .hb{display:none!important}
+.docbox .dlinks{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:6px}.dlinks i{font-style:normal;color:#94A3B8}
+#gdOv{position:absolute;left:0;right:0;top:0;height:100%;z-index:70;background:rgba(3,7,18,.45)}#gdOv[hidden],#gdDr[hidden]{display:none}
+#gdDr{position:absolute;right:0;width:min(440px,100%);z-index:71;background:#0F172A;box-shadow:-8px 0 30px rgba(3,7,18,.4);display:flex;flex-direction:column;border-left:1px solid #1E293B;color:#E2E8F0}
+body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
+#gdDr .gdh{display:flex;justify-content:space-between;align-items:stretch;background:#0B1220;border-bottom:1px solid #1E293B}
+#gdDr .gdh h2{margin:0;font:500 .76rem "Geist Mono",ui-monospace,monospace;color:#fff;background:#0F172A;padding:12px 14px;box-shadow:inset 0 -2px 0 #0EA5E9;letter-spacing:0}
+#gdDr .gdh .editlink{font:500 .76rem "Geist Mono",ui-monospace,monospace;color:#94A3B8;background:transparent;border:0;border-left:1px solid #1E293B;padding:0 14px;cursor:pointer;text-decoration:none}#gdDr .gdh .editlink:hover{color:#fff}
+#gdDr .gdb{overflow:auto;padding:0 0 20px;flex:1}
+#gdDr .gds{border-bottom:1px solid #1E293B}#gdDr .gds>button{width:100%;text-align:left;background:none;border:0;padding:14px 20px;font:500 .8rem "Geist Mono",ui-monospace,monospace;color:#fff;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#gdDr .gds>button:after{content:"+";color:#64748B}#gdDr .gds>button[aria-expanded=true]:after{content:"\2212";color:#38BDF8}#gdDr .gds>button[aria-expanded=true]{box-shadow:inset 2px 0 #0EA5E9}
+#gdDr .gdc{padding:0 20px 14px;font:400 .8rem/1.7 "Geist Mono",ui-monospace,monospace;color:#E2E8F0}#gdDr .gdc[hidden]{display:none}#gdDr .gdc p{margin:0 0 10px}#gdDr .gdc b{color:#fff;font-weight:600}
+#gdDr .gdc a{color:#38BDF8}
+</style><style>.rowflags b.no,.arowsub b.no,.arowsub .no{color:#0369A1!important}</style><style>@media screen{html.vk-simple #rowOwned:not(:has(#ownedList>*)),html.vk-simple #rowAssets,html.vk-simple #rowReserves,html.vk-simple #rowCash,html.vk-simple #rowLiq{display:none!important}}</style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -496,7 +530,9 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
       <div class="bhead"><h3 id="b1H3" style="font-size:1.05rem; margin:0">Borrower 1 income</h3>
         <button type="button" class="btgl" id="b1Tgl" aria-expanded="true" hidden><span>Borrower 1 income</span><span class="tot" id="b1Tot"></span><span class="chev">&#9662;</span></button></div>
       <div id="b1Body">
-      <p class="k" style="margin:0 0 14px">Turn on any income sources that apply. Each adds to your total below.</p>
+      <div class="upbar" id="incUp"><div class="upt"><span class="uw">Upload pay stubs, W-2s, or tax returns (up to 6 PDFs · Local parsing)</span><span class="hb">Have pay stubs or tax returns? Upload PDFs to pre-fill (read privately on your device)</span><button type="button" class="editlink uw" data-guide="e">Privacy &amp; supported forms</button><button type="button" class="editlink hb" data-guide="e">How it works</button></div><button type="button" class="bubble" id="incUpBtn">Upload PDFs</button><input type="file" id="incUpFile" accept="application/pdf,.pdf" multiple hidden><div class="aglist" id="incUpList" aria-live="polite"></div></div>
+      <div id="incUpOut" aria-live="polite"></div>
+      <p class="k hb" style="margin:0 0 14px">Turn on any income sources that apply. Each adds to your total below.</p>
       <div class="bubbles">
         <button type="button" class="bubble" data-src="employment" aria-pressed="true">+ Employment income</button>
         <button type="button" class="bubble" data-src="selfemp" aria-pressed="false">+ Self-employed income</button>
@@ -506,7 +542,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
 
       <!-- Employment -->
       <div class="source" id="srcEmployment">
-        <div class="docbox" id="docPay"><div class="dtx"><b>Have a pay stub? Upload it to pre-fill.</b><span>PDF only. It is read on your device and never uploaded. You check every number before it is used.</span></div><button type="button" class="bubble" id="docPayBtn" data-docpay="">Upload pay stub</button><input type="file" id="docPayFile" data-docpayfile="" accept="application/pdf,.pdf" hidden></div>
+        <div class="docbox incbox" id="docPay"><div class="dtx"><b>Have a pay stub? Upload it to pre-fill.</b><span>PDF only. It is read on your device and never uploaded. You check every number before it is used.</span></div><button type="button" class="bubble" id="docPayBtn" data-docpay="">Upload pay stub</button><input type="file" id="docPayFile" data-docpayfile="" accept="application/pdf,.pdf" hidden></div>
         <div id="docPayOut" aria-live="polite"></div>
         <div class="grid">
           <div class="f"><label for="wageAmt">Gross employment income ($)</label><input id="wageAmt" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 5000"></div>
@@ -530,7 +566,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
 
       <!-- Retirement / SS / Pension -->
       <div class="source" id="srcRetirement" hidden>
-        <div class="docbox"><div class="dtx"><b>Have a Social Security award letter or pension letter? Upload it to pre-fill.</b><span>PDF only. Read on your device and never uploaded. Only the benefit amounts are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-docben="">Upload award letter</button><input type="file" data-docbenfile="" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>
+        <div class="docbox incbox"><div class="dtx"><b>Have a Social Security award letter or pension letter? Upload it to pre-fill.</b><span>PDF only. Read on your device and never uploaded. Only the benefit amounts are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-docben="">Upload award letter</button><input type="file" data-docbenfile="" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>
         <div class="grid">
           <div class="f"><label for="retAmt">Gross Retirement/Social Security/Pension income ($)</label><input id="retAmt" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 2500"></div>
           <div class="f"><label for="retFreq">Paid</label>
@@ -644,10 +680,9 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     </button>
     <div class="rowflags" id="debtsFlags"></div>
     <div class="rowbody">
-      <div class="note" style="margin:0 0 16px"><strong>Tip:</strong> Get your free credit report at <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener noreferrer">AnnualCreditReport.com</a> (it opens in a new tab, so this page stays right here), then enter the monthly payment shown for each account. For credit cards, enter the minimum payment required each month, not the balance. A credit report lists your accounts and payments; it doesn't show a score (see the note below your ratios). If a payment isn't listed, use the amount on your latest statement. You don't need account numbers or your Social Security number, and nothing you type here leaves your browser.</div>
-      <div class="f" style="margin:0 0 14px"><div class="rdorow"><span class="rdolab">Do you have any tax liens, judgments, collections or charge-offs?</span><label class="rdo"><input type="radio" name="pubRec" value="yes">Yes</label><label class="rdo"><input type="radio" name="pubRec" value="no" checked>No</label></div></div>
+      <div class="f" style="margin:0 0 14px"><div class="rdorow"><span class="rdolab"><span class="uw">Tax liens, judgments, collections, or charge-offs?</span><span class="hb">Do you have any tax liens, judgments, collections, or charge-offs?</span></span><label class="rdo"><input type="radio" name="pubRec" value="yes">Yes</label><label class="rdo"><input type="radio" name="pubRec" value="no" checked>No</label></div></div>
       <div class="note warn" id="pubRecNote" hidden style="margin:0 0 16px">Lenders may require tax liens, judgments, collections and charge-offs to be paid off, or otherwise resolved, before or at closing. Any payoff adds to the cash you need, and it is not included in Cash Required at Closing. Ask your lender what applies to you.</div>
-      <div class="docbox" id="docCred"><div class="dtx"><b>Have your credit report? Upload it to pre-fill.</b><span>PDF only, up to 3 files. Read on your device and never uploaded. Only the account type, balance, monthly payment and late payments are used, never names or account numbers. You check every number first.</span></div><button type="button" class="bubble" id="docCredBtn">Upload credit report</button><input type="file" id="docCredFile" accept="application/pdf,.pdf" multiple hidden></div>
+      <div class="docbox" id="docCred"><div class="dtx"><b class="uw">Auto-fill from credit report</b><b class="hb">Have your credit report? Upload to pre-fill</b><span class="uw">Up to 3 PDFs · Local browser parsing only</span><span class="hb">PDF only (up to 3). Read privately on your device—never uploaded or saved.</span><span class="dlinks uw"><button type="button" class="editlink" data-guide="b">Privacy details</button><i aria-hidden="true">|</i><button type="button" class="editlink" data-guide="a">Manual entry rules</button></span><span class="dlinks hb"><button type="button" class="editlink" data-guide="a">Get a free report</button><i aria-hidden="true">|</i><button type="button" class="editlink" data-guide="b">How we protect your data</button></span></div><button type="button" class="bubble" id="docCredBtn">Upload credit report</button><input type="file" id="docCredFile" accept="application/pdf,.pdf" multiple hidden></div>
       <div id="docCredOut" aria-live="polite"></div>
       <div class="note warn" id="crHouseWarn" hidden style="margin:0 0 16px"><strong>Late housing payment.</strong> <span>Your credit report shows a late mortgage or rent payment in the last 12 months. Lenders look closely at housing payment history, and this can affect approval or pricing. Talk with your lender before you apply.</span> <button type="button" class="editlink" id="crHouseHide">Hide</button></div>
       <p class="k" id="crLateNote" hidden style="margin:0 0 14px;font-size:.84rem"></p>
@@ -657,8 +692,8 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
         <p class="k" id="ownedDebtNote" style="margin:6px 0 0"></p>
       </div>
       <div class="debtwrap" id="rentalPropsRow" hidden style="margin-bottom:14px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><strong>Rental properties (Fannie Mae Form 1038)</strong></div>
-        <p class="k" style="margin:6px 0 10px">Each rental is figured on its own: average monthly rental income, less that property's payment (PITIA). A net loss counts as a monthly debt. A net profit counts as income.</p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><strong><span class="uw">Rental properties (Form 1038)</span><span class="hb">Rental properties</span></strong><span class="dlinks"><button type="button" class="editlink uw" data-guide="c">Calculation rules</button><button type="button" class="editlink hb" data-guide="c">How rental income/loss is counted</button></span></div>
+        <p class="k hb" style="margin:6px 0 10px">Net profit adds to your income; net loss counts as a monthly debt.</p>
         <div id="rentalPropsList"></div>
       </div>
       <div class="debtwrap" id="rentalLossRow" hidden style="margin-bottom:14px">
@@ -779,7 +814,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
       <span class="rowright"><span class="rowvalue" id="ownedSummary">None</span><span class="chev">&#9662;</span></span>
     </button>
     <div class="rowbody">
-      <p class="k" style="margin:0 0 14px">Add each property you own besides the one you are buying or refinancing. The payment on each one counts as a monthly debt, unless it is already netted inside a complete Schedule E.</p>
+      <p class="k" style="margin:0 0 14px"><span class="hb">Add each property you own besides the one you are buying or refinancing.</span><button type="button" class="editlink uw" data-guide="d">PITIA &amp; UPB rules</button></p>
       <div class="debtwrap" id="ownedPrimaryLine" hidden style="margin-bottom:14px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><strong id="opName">Primary residence</strong><strong id="opAmt">$0/mo</strong></div>
         <p class="k" style="margin:6px 0 0">Primary residence. The payment counts as a monthly debt. Edit it under Subject Property.</p>
@@ -992,6 +1027,34 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
 
 </main>
 
+<div id="gdOv" hidden></div>
+<aside id="gdDr" hidden role="dialog" aria-modal="true" aria-labelledby="gdTitle">
+  <div class="gdh"><h2 id="gdTitle">Debt &amp; Rental Entry Guide</h2><button type="button" class="editlink" id="gdClose" aria-label="Close guide">Close ✕</button></div>
+  <div class="gdb">
+    <div class="gds" data-sec="a"><button type="button" aria-expanded="false">A. Finding &amp; entering monthly debts</button><div class="gdc" hidden>
+      <p><b>Free credit reports.</b> Get yours at <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener noreferrer">AnnualCreditReport.com</a> (opens in a new tab). Reports list payment obligations, not credit scores.</p>
+      <p><b>What to enter.</b> Enter the minimum required monthly payment shown on your report or latest statement, never the full balance.</p>
+      <p><b>Account privacy.</b> No Social Security numbers or account numbers are ever needed.</p></div></div>
+    <div class="gds" data-sec="b"><button type="button" aria-expanded="false">B. Local PDF parsing &amp; privacy</button><div class="gdc" hidden>
+      <p><b>Zero server uploads.</b> Files are parsed strictly inside your browser’s local memory.</p>
+      <p><b>Data extracted.</b> Only account type, balance, monthly payment, and late-payment history are read.</p>
+      <p><b>Data ignored.</b> Names, addresses, SSNs, and account numbers are stripped or ignored, and you review every number before it applies.</p></div></div>
+    <div class="gds" data-sec="e"><button type="button" aria-expanded="false">E. Income uploads: privacy &amp; supported forms</button><div class="gdc" hidden>
+      <p><b>How it works.</b> Drop your PDFs in the bar. Each file is sorted by type, read on your device, and shown for you to check. Use the numbers you want, or Use all numbers when you add more than one document. The matching income sources turn on and fill in below.</p>
+      <p><b>Supported forms.</b> Pay stubs, Form 1040, Schedule C, Schedule E, K-1 (1065 and 1120-S), Form 1120, IRS tax transcripts, and Social Security or pension award letters. Up to 6 PDFs at a time.</p>
+      <p><b>W-2 forms.</b> A W-2 on its own is not read yet. Enter box 1 wages under Employment income, or upload an IRS wage and income transcript.</p>
+      <p><b>Privacy.</b> Files are read in your browser’s local memory and never uploaded. Only income and add-back figures are used, never your name, address, SSN or account numbers, and you check every number before it applies.</p></div></div>
+    <div class="gds" data-sec="d"><button type="button" aria-expanded="false">D. PITIA &amp; UPB rules</button><div class="gdc" hidden>
+      <p><b>PITIA.</b> The full monthly payment: principal, interest, taxes, insurance and any HOA dues.</p>
+      <p><b>Credit report payments.</b> A credit report usually shows principal and interest only. Add the monthly property taxes, insurance and HOA dues to make it the full payment (PITIA). If it already includes them, leave it as it is.</p>
+      <p><b>UPB.</b> The unpaid principal balance is optional. It is used under Reserves if your lender bases reserves on a percentage of it.</p>
+      <p><b>Where payments count.</b> The payment on each property counts as a monthly debt, unless it is already netted inside a complete Schedule E or figured on its own card under Form 1038.</p></div></div>
+    <div class="gds" data-sec="c"><button type="button" aria-expanded="false">C. Rental income &amp; Form 1038 rules</button><div class="gdc" hidden>
+      <p><b>Property-by-property calculation.</b> Each rental property is calculated individually: qualifying monthly rent minus full monthly PITIA.</p>
+      <p><b>Net profit vs. net loss.</b> A positive net figure is added to Gross Monthly Income. A negative net figure (shortfall) is added to Other Monthly Debts in your DTI ratio.</p>
+      <p><b>No double-counting.</b> Because full PITIA is already netted in Form 1038, do not enter the rental property’s mortgage payment again as a separate debt line item.</p></div></div>
+  </div>
+</aside>
 <div id="pvModal" hidden role="dialog" aria-modal="true" aria-label="Report preview"><div class="pvBox"><div class="pvBar"><b>Preview</b><span class="k">This is how your saved PDF will look.</span><button type="button" class="btn" id="pvClose">Close</button></div><iframe id="pvFrame" title="PDF preview"></iframe><div class="pvAct"><button type="button" class="btn" id="pvPrint">Print</button><button type="button" class="btn" id="pvSave">Save as PDF</button></div></div></div>
 <footer>&copy; 2026 Voklogik LLC. All rights reserved. Voklogik™, Topaz™ and Opal™ are trademarks of Voklogik LLC. Estimates are for planning only and are not a loan offer or a guarantee of approval. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="https://billing.stripe.com/p/login/cNi9ATesWc783YEcem9MY00" target="_blank" rel="noopener noreferrer">Manage subscription</a></footer>
 </div>
@@ -1154,7 +1217,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     h+='<p class="srctotal" id="'+p+kind+'Total"></p>';
     return h;
   }
-  function taxBox(p){return '<div class="docbox"><div class="dtx"><b>Have tax returns or IRS transcripts? Upload them to pre-fill.</b><span>PDF only, up to 6 files. Form 1040, Schedule C, Schedule E, 1120-S, 1065, 1120 or IRS transcripts. Read on your device and never uploaded. Only the income and add-back figures are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-doctax="'+p+'">Upload tax returns</button><input type="file" data-doctaxfile="'+p+'" accept="application/pdf,.pdf" multiple hidden></div><div aria-live="polite"></div>'}
+  function taxBox(p){return '<div class="docbox incbox"><div class="dtx"><b>Have tax returns or IRS transcripts? Upload them to pre-fill.</b><span>PDF only, up to 6 files. Form 1040, Schedule C, Schedule E, 1120-S, 1065, 1120 or IRS transcripts. Read on your device and never uploaded. Only the income and add-back figures are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-doctax="'+p+'">Upload tax returns</button><input type="file" data-doctaxfile="'+p+'" accept="application/pdf,.pdf" multiple hidden></div><div aria-live="polite"></div>'}
   function selfEmpHtml(p){return taxBox(p)+groupHtml(p,"bz",BIZ,"Select every kind of self-employment income you have, then enter the figures from your tax returns. Most lenders average two years and add back items like depreciation, which reduce your taxes but not your real cash flow.","Types of self-employment income")}
   function additionalHtml(p){return groupHtml(p,"ad",ADDL,"Select each type that applies. Bonus, commission, capital gains, and interest or dividends are usually averaged over two years, because lenders want income that is likely to continue.","Types of additional income")}
   $("srcSelfemp").innerHTML=selfEmpHtml("");
@@ -1319,7 +1382,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
   // ---- dynamically add any number of additional borrowers ----
   function employmentHtml(p){
     return ''
-      +(p?'<div class="docbox"><div class="dtx"><b>Have a pay stub? Upload it to pre-fill.</b><span>PDF only. It is read on your device and never uploaded. You check every number before it is used.</span></div><button type="button" class="bubble" data-docpay="'+p+'">Upload pay stub</button><input type="file" data-docpayfile="'+p+'" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>':'')
+      +(p?'<div class="docbox incbox"><div class="dtx"><b>Have a pay stub? Upload it to pre-fill.</b><span>PDF only. It is read on your device and never uploaded. You check every number before it is used.</span></div><button type="button" class="bubble" data-docpay="'+p+'">Upload pay stub</button><input type="file" data-docpayfile="'+p+'" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>':'')
       +'<div class="grid">'
       +'<div class="f"><label for="'+p+'wageAmt">Gross employment income ($)</label><input id="'+p+'wageAmt" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 5000"></div>'
       +'<div class="f"><label for="'+p+'wageFreq">Paid</label><select id="'+p+'wageFreq">'
@@ -1333,7 +1396,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
   }
   function retirementHtml(p){
     return ''
-      +'<div class="docbox"><div class="dtx"><b>Have a Social Security award letter or pension letter? Upload it to pre-fill.</b><span>PDF only. Read on your device and never uploaded. Only the benefit amounts are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-docben="'+p+'">Upload award letter</button><input type="file" data-docbenfile="'+p+'" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>'
+      +'<div class="docbox incbox"><div class="dtx"><b>Have a Social Security award letter or pension letter? Upload it to pre-fill.</b><span>PDF only. Read on your device and never uploaded. Only the benefit amounts are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-docben="'+p+'">Upload award letter</button><input type="file" data-docbenfile="'+p+'" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>'
       +'<div class="grid">'
       +'<div class="f"><label for="'+p+'retAmt">Gross Retirement/Social Security/Pension income ($)</label><input id="'+p+'retAmt" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 2500"></div>'
       +'<div class="f"><label for="'+p+'retFreq">Paid</label><select id="'+p+'retFreq">'
@@ -1436,8 +1499,34 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     $(p+"retirementTotal").textContent="Taxable "+usd.format(taxable)+" + non-taxable grossed up "+usd.format(grossed)+" = "+usd.format(total)+"/mo used";
     return total;
   }
+  var srcSub={};
   function borrowerIncome(p,state){
-    return employmentIncome(p,state)+selfEmpIncome(p,state)+retirementIncome(p,state)+additionalIncome(p,state);
+    var a=employmentIncome(p,state),b=selfEmpIncome(p,state),c=retirementIncome(p,state),d=additionalIncome(p,state);
+    srcSub[p+"employment"]=a;srcSub[p+"selfemp"]=b;srcSub[p+"retirement"]=c;srcSub[p+"additional"]=d;
+    return a+b+c+d;
+  }
+  var SRCHD={employment:"Employment income",selfemp:"Self-employed income",retirement:"Retirement / Social Security / Pension",additional:"Additional income"},PSHORT={employment:"Employment",selfemp:"Self-employed",retirement:"Retirement",additional:"Additional"};
+  function paintSubs(){
+    borrowers.forEach(function(b){
+      Object.keys(XT).forEach(function(type){
+        var host=$(b.prefix+XT[type].src);
+        if(host){
+          if(!host.getAttribute("data-sc")){host.setAttribute("data-sc","1");host.classList.add("srccard");
+            var hd=document.createElement("div");hd.className="srchd";var s1=document.createElement("strong");s1.textContent=SRCHD[type];var s2=document.createElement("strong");s2.className="srcsub";hd.appendChild(s1);hd.appendChild(s2);host.insertBefore(hd,host.firstChild)}
+          var sb=host.querySelector(":scope > .srchd > .srcsub");if(sb)sb.textContent=usd.format(srcSub[b.prefix+type]||0)+"/mo";
+        }
+        xOf(b,type).forEach(function(e){
+          var t=$(e.prefix+"Title");if(!t)return;var s=t.parentNode.querySelector(".srcsub");
+          if(!s){s=document.createElement("strong");s.className="srcsub";t.parentNode.insertBefore(s,t.nextSibling)}
+          s.textContent=usd.format(srcSub[e.prefix+type]||0)+"/mo";
+        });
+      });
+    });
+    document.querySelectorAll(".bubbles .bubble[aria-pressed]").forEach(function(btn){
+      var k=btn.getAttribute("data-src")||btn.getAttribute("data-srcn"),on=btn.getAttribute("aria-pressed")==="true";if(!k||!PSHORT[k])return;
+      if(!btn.getAttribute("data-o"))btn.setAttribute("data-o",btn.textContent);
+      var t=on?"\u2713 "+PSHORT[k]:btn.getAttribute("data-o");if(btn.textContent!==t)btn.textContent=t;
+    });
   }
 
 
@@ -1522,7 +1611,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     $("collapseAll").hidden=!multi;
     var used=0;
     bv.forEach(function(x){var id=x.b.prefix===""?"b1":x.b.prefix,t=$(id+"Tot");if(t)t.textContent=usdNet(x.v)+"/mo";if((x.g!==undefined?x.g:x.v)>0)used++});
-    $("incomeCount").textContent=multi&&used>0?" \u00b7 "+used+" borrower"+(used===1?"":"s"):"";
+    $("incomeCount").textContent=multi&&used>0?" · "+used+" borrower"+(used===1?"":"s"):"";
     return used;
   }
   $("rowIncome").addEventListener("input",function(){recompute()});
@@ -1578,13 +1667,13 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
       +'<option value="alimony">Alimony</option><option value="childsupport">Child support</option>'
       +'<option value="sepmaint">Separate maintenance</option><option value="equal">Equalization payment</option>'
       +'<option value="other">Other</option></select></div>'
-      +'<div class="f"><label for="'+t+'Amt">Monthly payment ($)</label><input id="'+t+'Amt" type="text" inputmode="decimal" autocomplete="off" placeholder="0 or 25+40+75"><span class="k" id="'+t+'Sum" hidden></span></div>'
+      +'<div class="f"><label for="'+t+'Amt"><span class="uw">Monthly payment ($)</span><span class="hb">Minimum monthly payment ($)</span></label><input id="'+t+'Amt" type="text" inputmode="decimal" autocomplete="off" placeholder="0 or 25+40+75"><span class="k" id="'+t+'Sum" hidden></span></div>'
       +'<button type="button" class="editlink" data-removedebt="'+id+'" aria-label="Remove this debt">Remove</button>'
       +'</div>'
       +'<div class="f" id="'+t+'SupField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">How should this payment be treated?</span><label class="rdo"><input type="radio" name="'+t+'Trt" value="debt" checked>Count as a monthly debt</label><label class="rdo"><input type="radio" name="'+t+'Trt" value="inc">Deduct from income</label></div></div>'
       +'<div class="f" id="'+t+'BorField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Deduct from which borrower\'s income?</span><span id="'+t+'BorOpts" style="display:contents"></span></div></div>'
       +'<p class="k" id="'+t+'SupNote" hidden style="margin:-4px 0 12px"></p>'
-      +'<p class="k" id="'+t+'CardNote" hidden style="margin:-4px 0 12px">Enter the minimum payment required each month, not the balance.</p>'
+      +'<p class="k hb" id="'+t+'CardNote" style="margin:-4px 0 12px">Use the minimum monthly payment due, not the total card balance.</p>'
       +'<div class="f" id="'+t+'LeftField" hidden style="margin-bottom:12px"><label for="'+t+'Left">Payments left (optional)</label><input id="'+t+'Left" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 8"></div>'
       +'<div class="note" id="'+t+'Note" hidden style="margin:0 0 12px">10 or fewer payments left: some lenders may leave this debt out of your DTI. We count it by default, to be cautious. Check with your lender before leaving it out.'
       +'<label class="chk"><input type="checkbox" id="'+t+'Excl"> Leave this out of my DTI</label></div>'
@@ -1676,9 +1765,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     debtLines.forEach(function(id){
       var info=debtInfo(id);
       $("debt"+id+"LeftField").hidden=!info.installment;
-      var isCard=$("debt"+id+"Type").value==="card";$("debt"+id+"CardNote").hidden=!isCard;
-      var dl=document.querySelector('label[for="debt'+id+'Amt"]');if(dl)dl.textContent=isCard?"Minimum payment required ($)":"Monthly payment ($)";
-      $("debt"+id+"Note").hidden=!info.short;
+            $("debt"+id+"Note").hidden=!info.short;
       if(!info.short){$("debt"+id+"Excl").checked=false;info.excluded=false}
       if(info.short)shortTotal+=info.amt;
       if(info.ded){moved+=info.amt;return}
@@ -1694,9 +1781,9 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
   var OCC={primary:"Primary residence",secondary:"Second home",pied:"Pied-\u00e0-terre",investment:"Investment property"};
   var RROWS=BIZ.filter(function(c){return c.key==="rent"})[0].rows.filter(function(r){return r.id!=="roy"});
   function rentCardHtml(t){
-    var h='<div class="f" style="max-width:520px;margin-bottom:12px"><label for="'+t+'RMode">How should the rental income be averaged?</label><select id="'+t+'RMode"><option value="tax">Tax returns: 2-year average (Fannie Mae Form 1038)</option><option value="one">Owned less than a year: 1 year, spread over the months rented</option><option value="lease">New or listed property: 75% of the lease or market rent</option></select></div>'
+    var h='<div class="f" style="max-width:520px;margin-bottom:12px"><label for="'+t+'RMode">How should the rental income be averaged?</label><select id="'+t+'RMode"><option value="tax">2-year average (tax returns)</option><option value="one">1 year (owned under a year)</option><option value="lease">75% of lease or market rent</option></select></div>'
       +'<div class="f" id="'+t+'RMonthsF" hidden style="max-width:260px;margin-bottom:12px"><label for="'+t+'RMonths">Months rented in the year (1 to 12)</label><input id="'+t+'RMonths" type="number" inputmode="numeric" min="1" max="12" step="1" value="12"></div>'
-      +'<div id="'+t+'RLeaseF" hidden style="margin-bottom:12px"><div class="grid" style="max-width:520px"><div class="f"><label for="'+t+'RLease">Monthly lease or market rent ($)</label><input id="'+t+'RLease" type="number" inputmode="decimal" min="0" step="50" placeholder="0"></div><div class="f"><label for="'+t+'RLpct">Percent counted (%)</label><input id="'+t+'RLpct" type="number" inputmode="decimal" min="0" max="100" step="1" value="75"></div></div><p class="k" style="margin:6px 0 0">Use a signed lease or an appraiser\'s market rent. Lenders usually count 75% to allow for vacancy and upkeep, then subtract the full monthly payment.</p></div>'
+      +'<div id="'+t+'RLeaseF" hidden style="margin-bottom:12px"><div class="grid" style="max-width:520px"><div class="f"><label for="'+t+'RLease">Monthly lease or market rent ($)</label><input id="'+t+'RLease" type="number" inputmode="decimal" min="0" step="50" placeholder="0"></div><div class="f"><label for="'+t+'RLpct">Percent counted (%)</label><input id="'+t+'RLpct" type="number" inputmode="decimal" min="0" max="100" step="1" value="75"></div></div><p class="k hb" style="margin:6px 0 0">Use a signed lease or an appraiser\'s market rent.</p></div>'
       +'<div class="ytable" id="'+t+'RTable" style="--yc:2"><div class="yrow yhead"><span></span><span>'+YCAP[0]+'</span><span>'+YCAP[1]+'</span></div>';
     RROWS.forEach(function(r){
       h+='<div class="yrow"><label class="rl" for="'+t+'R_'+r.id+'_1">'+esc(r.label)+'</label>';
@@ -1733,37 +1820,41 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     if(y1.sum<0||y2.sum<0){msgs.push("At least one year shows a loss. Lenders subtract losses from your income and may ask you to explain them.");warn=true}
     var net=avg-pay;
     $(t+"RNet").textContent=(hasData||pay>0)?("Rental income "+usd.format(avg)+"/mo, less payment "+usd.format(pay)+"/mo = "+(net>=0?"net rental income "+usd.format(net)+"/mo, counted as income":"net rental loss "+usd.format(-net)+"/mo, counted as a debt")):"";
-    var nt=$(t+"RNote");if(msgs.length){nt.hidden=false;nt.className="note"+(warn?" warn":"");nt.textContent=msgs.join(" ")}else nt.hidden=true;
+    var nt=$(t+"RNote");if(msgs.length){nt.hidden=false;nt.className="note"+(warn?" warn":" hb");nt.textContent=msgs.join(" ")}else nt.hidden=true;
     return {avg:avg,net:net,pay:pay,span:span,hasData:hasData,mode:mode};
   }
   function ownedTemplate(id){
     var t="own"+id;
     return ''
       +'<div class="source" id="'+t+'Wrap" style="border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:14px">'
+      +'<div class="osum" id="'+t+'Sum"><div class="osl"><div class="osa"><span class="osn" id="'+t+'SN"></span><b class="osadr" id="'+t+'SA"></b><span class="osbadge" id="'+t+'SB"></span></div><div class="osr"><b class="osnet" id="'+t+'SNet"></b><button type="button" class="editlink" data-editowned="'+id+'">Edit</button></div></div><div class="osk" id="'+t+'SK"></div></div>'
+      +'<div class="obody" id="'+t+'Body">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
       +'<h4 class="subtitle" style="margin:0" id="'+t+'Title">Property</h4>'
-      +'<button type="button" class="editlink" data-removeowned="'+id+'">Remove</button></div>'
+      +'<span style="display:flex;gap:14px"><button type="button" class="editlink" data-doneowned="'+id+'">Done</button><button type="button" class="editlink" data-removeowned="'+id+'">Remove</button></span></div>'
       +'<div class="f" style="margin-bottom:14px"><label for="'+t+'Addr">Address</label><input id="'+t+'Addr" type="text" autocomplete="off" maxlength="120" placeholder="Street, city, state, ZIP"></div>'
       +'<div class="grid">'
       +'<div class="f"><label for="'+t+'Occ">Occupancy</label><select id="'+t+'Occ"><option value="secondary">Second home</option><option value="pied">Pied-\u00e0-terre</option><option value="investment">Investment property</option><option value="primary">Primary residence</option></select></div>'
       +'<div class="f"><label for="'+t+'Pay">Monthly payment ($)</label><input id="'+t+'Pay" type="number" inputmode="decimal" min="0" step="50" placeholder="0"></div>'
       +'<div class="f"><label for="'+t+'Upb">Unpaid principal balance, UPB ($)</label><input id="'+t+'Upb" type="number" inputmode="decimal" min="0" step="1000" placeholder="Optional"></div>'
       +'</div>'
-      +'<p class="k" id="'+t+'PayHint" hidden style="margin:0 0 10px">This payment came from your credit report. A credit report usually shows principal and interest only. Add the monthly property taxes, insurance and HOA dues to make it the full payment (PITIA). If it already includes them, leave it as it is.</p>'
-      +'<p class="note warn" id="'+t+'PayNote" hidden style="margin:0 0 10px">Enter the full monthly payment (PITIA) for this rental. Until you do, its rental income is shown before any payment is subtracted.</p>'
-      +'<p class="k" style="margin:6px 0 14px">Include principal, interest, taxes, insurance and any HOA dues (PITIA). The unpaid principal balance is optional. It is used under Reserves if your lender bases reserves on a percentage of it.</p>'
+      +'<p class="k" id="'+t+'PayHint" hidden style="margin:0 0 10px">From your credit report: it may leave out taxes, insurance and HOA dues.</p>'
+      +'<p class="note warn" id="'+t+'PayNote" hidden style="margin:0 0 10px">Enter the full monthly payment (PITIA) to see this rental\'s net.</p>'
+      +'<p class="k" style="margin:6px 0 14px"><button type="button" class="editlink" data-guide="d">PITIA &amp; UPB rules</button></p>'
       +'<div id="'+t+'SchQ"><div class="f"><label>Is this property listed on your Schedule E?</label>'
       +'<div class="seg"><label><input type="radio" name="'+t+'Sche" value="no" checked>No</label><label><input type="radio" name="'+t+'Sche" value="yes">Yes</label></div></div>'
       +'<div id="'+t+'SchBox" hidden style="margin-top:14px"><div class="f"><label>How is this rental figured?</label>'
-      +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;text-align:left;cursor:pointer"><input type="radio" style="width:auto;margin:4px 0 0;flex:none" name="'+t+'Sch" value="own" checked><span>Figure this property\'s rental income here (Fannie Mae Form 1038). Its payment is subtracted below.</span></label>'
-      +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;text-align:left;cursor:pointer"><input type="radio" style="width:auto;margin:4px 0 0;flex:none" name="'+t+'Sch" value="complete"><span>Complete Schedule E: the payment is netted in a Rents or royalties entry under Self-employed income, so exclude it from my debts</span></label>'
+      +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;text-align:left;cursor:pointer"><input type="radio" style="width:auto;margin:4px 0 0;flex:none" name="'+t+'Sch" value="own" checked><span><span class="hb">Figure its rental income here (Form 1038)</span><span class="uw">Form 1038 on this card</span></span></label>'
+      +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;text-align:left;cursor:pointer"><input type="radio" style="width:auto;margin:4px 0 0;flex:none" name="'+t+'Sch" value="complete"><span><span class="hb">Already in my Self-employed rents entry (leave out of debts)</span><span class="uw">Netted in Rents or royalties entry</span></span></label>'
       +'<div class="f" id="'+t+'TgtWrap" style="margin:10px 0 0 28px"><label for="'+t+'Tgt">Which Rents or royalties entry is it on?</label><select id="'+t+'Tgt"></select></div>'
-      +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;text-align:left;cursor:pointer"><input type="radio" style="width:auto;margin:4px 0 0;flex:none" name="'+t+'Sch" value="incomplete"><span>The payment is not reflected on Schedule E, so count it as a debt</span></label></div>'
+      +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400;text-align:left;cursor:pointer"><input type="radio" style="width:auto;margin:4px 0 0;flex:none" name="'+t+'Sch" value="incomplete"><span><span class="hb">Not on Schedule E: count the payment as a debt</span><span class="uw">Payment counted as debt</span></span></label></div>'
       +'<div id="'+t+'RentBox" hidden style="margin-top:14px">'+rentCardHtml(t)+'</div>'
       +'<p class="note" id="'+t+'IncNote" hidden style="margin:10px 0 0"></p>'
-      +'<p class="k" id="'+t+'LegacyK" hidden style="margin:10px 0 0">Enter this property\'s rents and expenses under Self-employed income, Rents or royalties. Its payment and address are linked there automatically and subtracted from the rental income.</p></div></div>'
-      +'</div>';
+      +'<p class="k hb" id="'+t+'LegacyK" hidden style="margin:10px 0 0">Enter its rents and expenses under Self-employed income.</p></div></div>'
+      +'</div></div>';
   }
+  var ownedOpen=null;
+  function openOwned(id){ownedOpen=id;ownedCalc()}
   function addOwned(primary){
     ownedSeq++;var id=ownedSeq;
     var div=document.createElement("div");div.innerHTML=ownedTemplate(id);
@@ -1771,7 +1862,11 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     ownedLines.push(id);
     if(primary===true)$("own"+id+"Occ").value="primary";
     $("own"+id+"Occ").setAttribute("data-prev",$("own"+id+"Occ").value);
+    if(primary!==true)ownedOpen=id;
+    $("own"+id+"Wrap").querySelector("[data-editowned]").addEventListener("click",function(){openOwned(id)});
+    $("own"+id+"Wrap").querySelector("[data-doneowned]").addEventListener("click",function(){ownedOpen=null;ownedCalc()});
     $("own"+id+"Wrap").querySelector("[data-removeowned]").addEventListener("click",function(){
+      if(ownedOpen===id)ownedOpen=null;
       ownedLines=ownedLines.filter(function(x){return x!==id});
       $("own"+id+"Wrap").remove();recompute();
     });
@@ -1844,6 +1939,21 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
         if(declared)unlinked++;
       }
       items.push({id:id,upb:n(t+"Upb"),host:inHost,name:name,addr:addr,occ:OCC[occ],pay:pay,sche:sche,declared:declared,complete:netted,own:ownAn,rent:rr,target:tg?tg.label:""});
+      var wr=$(t+"Wrap");
+      if(inHost)wr.classList.remove("ocol");
+      else{
+        wr.classList.toggle("ocol",ownedOpen!==id);
+        $(t+"SN").textContent="Property "+li;$(t+"SA").textContent=addr?addr.split(",")[0]:"No address yet";
+        var badge,net,cls="",sub,sg=function(v){return (v<0?"-":"+")+usd.format(Math.abs(v))+"/mo"};
+        if(ownAn){
+          badge=rr.mode==="tax"?"Schedule E \u00b7 2-yr avg":rr.mode==="one"?"Schedule E \u00b7 1-yr avg":rr.span;
+          if(rr.hasData||pay>0){net=sg(rr.net);cls=rr.net<0?"debt":"inc";sub="Avg rent "+usd.format(rr.avg)+"/mo \u2212 PITIA "+usd.format(pay)+"/mo"}
+          else{net="\u2014";sub="Enter the rental figures and payment"}
+        }else if(declared){badge="Schedule E \u00b7 netted";net=netted?"Netted":"\u2014";sub=pay>0?"Payment "+usd.format(pay)+"/mo is in your Self-employed income":"Enter the payment"}
+        else{badge=OCC[occ]||"";if(pay>0){net="-"+usd.format(pay)+"/mo";cls="debt";sub="Payment "+usd.format(pay)+"/mo counted as a debt"}else{net="\u2014";sub="Enter the payment"}}
+        $(t+"SB").textContent=badge;$(t+"SB").hidden=!badge;
+        var ne=$(t+"SNet");ne.textContent=net;ne.className="osnet"+(cls?" "+cls:"");$(t+"SK").textContent=sub;
+      }
     });
     ownedLinks=links;
     var rIn=0,rLoss=0;rentals.forEach(function(r){if(r.net<0)rLoss+=-r.net;else rIn+=r.net});
@@ -1941,7 +2051,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     var lbl=OCC[so].toLowerCase();
     $("subjTitle").textContent=prim?(refi?"Subject property: primary residence (refinance)":"Property you are buying: primary residence")
       :("Subject property: "+lbl+(refi?" (refinance)":" (purchase)"));
-    $("txnSummary").textContent=(refi?"Refinance":"Purchase")+" \u00b7 "+OCC[so];
+    $("txnSummary").textContent=(refi?"Refinance":"Purchase")+" · "+OCC[so];
     var a2=$("subjAddr").value.trim();
     $("subjSummary").textContent=!found?"Still looking":(a2?(a2.length>90?a2.slice(0,88)+"\u2026":a2):(refi?"Address required":"Add address"));
     $("subjReq").hidden=!refi;$("subjMissing").hidden=!(refi&&!a2);
@@ -1964,7 +2074,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
       +'<div class="f"><label for="'+t+'Type">Account type</label><select id="'+t+'Type">'
       +Object.keys(ASSET).map(function(k){return '<option value="'+k+'">'+ASSET[k][0]+'</option>'}).join("")+'</select></div>'
       +'<div class="f"><label for="'+t+'Amt">Balance ($)</label><input id="'+t+'Amt" type="number" inputmode="decimal" min="0" step="500" placeholder="0"></div>'
-      +'<div class="f"><label>Balance after reserves ($)</label><div class="ro" id="'+t+'After">\u2014</div></div>'
+      +'<div class="f"><label>Balance after reserves ($)</label><div class="ro" id="'+t+'After">—</div></div>'
       +'<button type="button" class="editlink" data-removeasset="'+id+'" aria-label="Remove this account">Remove</button></div>'
       +'<div class="f" id="'+t+'PaidField" hidden style="margin:0 0 12px"><label for="'+t+'Paid">Has this been paid and cleared?</label><select id="'+t+'Paid"><option value="no">Not yet paid</option><option value="yes">Yes, paid and cleared</option></select></div>'
       +'<div class="f" id="'+t+'GiftDepField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift received and deposited?</span><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="no">No</label></div></div>'
@@ -2108,6 +2218,8 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
         recompute();
       });
       if(fill)docMark("prop","",ids);
+      var firstId=null;props.forEach(function(p){if(firstId!==null)return;var k=norm(p.addr);ownedLines.forEach(function(x){if(firstId===null&&(k?norm($("own"+x+"Addr").value)===k:$("own"+x+"Wrap").getAttribute("data-rl")===String(p.label)))firstId=x})});
+      if(!fill&&firstId!==null)ownedOpen=firstId;
       recompute();affSaveSoon();
       return {added:added,capped:capped};
     },
@@ -2198,10 +2310,11 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
 
 
   // ---- one drop zone: sort each file by type, then hand it to the matching reader above ----
-  (function(){
-    var box=$("agent");if(!box)return;
-    var KINDS=[["pay","Pay stub"],["credit","Credit report"],["bank","Bank statement"],["tax","Tax return"],["benefit","Social Security / pension letter"],["retire","Retirement / brokerage statement"],["skip","Skip this file"]];
-    var items=[],seq=0,MAXF=10;
+  function makeRouter(cfg){
+    var box=cfg.box;if(!box)return;
+    var ALLK=[["pay","Pay stub"],["credit","Credit report"],["bank","Bank statement"],["tax","Tax return"],["benefit","Social Security / pension letter"],["retire","Retirement / brokerage statement"],["skip","Skip this file"]];
+    var KINDS=cfg.allow?ALLK.filter(function(k){return cfg.allow[k[0]]||k[0]==="skip"}):ALLK;
+    var items=[],seq=0,MAXF=cfg.max||10;
     var RX={
       benefit:[/notice of award|award letter|benefit (verification|letter)/g,/social security (administration|benefits?|retirement)/g,/medicare (part b )?premium|part b premium/g,/before (any )?deductions|monthly benefit|benefit amount/g,/cost-of-living|pension (benefit|award)|annuity/g,/withheld|withholding/g],
       retire:[/401\s*\(?k\)?|403\s*\(?b\)?|\bira\b|thrift savings|retirement (savings )?(plan|account)/g,/brokerage|securities|portfolio (value|summary)|account value/g,/\b(stocks?|equities|mutual funds?|etfs?|bonds?|holdings|positions)\b/g,/vested|vesting/g,/participant|recordkeeper|beneficiary/g,/investment (holdings|options)|target (retirement|date)|stable value|index fund/g,/(quarterly|annual) (account )?statement|account summary/g,/contributions?|distributions?/g],
@@ -2239,7 +2352,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
       }).catch(function(e){return{kind:"",err:(e&&e.code)||"bad",msg:(e&&e.message)||"This file could not be read."}});
     }
     function render(){
-      var list=$("agList");list.textContent="";box.classList.toggle("has",items.length>0);
+      var list=cfg.list;list.textContent="";box.classList.toggle("has",items.length>0);
       items.forEach(function(it){
         var r=mk("div","agrow"),n=mk("span","agn",it.file.name);n.title=it.file.name;r.appendChild(n);
         if(it.err){r.appendChild(mk("span","ags bad",it.msg))}
@@ -2260,11 +2373,11 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     }
     function sec(title){
       var s=mk("div","agsec"),h=mk("div","aghd"),t=mk("span","",title);h.appendChild(t);s.appendChild(h);
-      var o=mk("div");o.setAttribute("aria-live","polite");s.appendChild(o);$("agOut").appendChild(s);return{head:h,out:o};
+      var o=mk("div");o.setAttribute("aria-live","polite");s.appendChild(o);cfg.out.appendChild(s);return{head:h,out:o};
     }
     var running=0;
     function readAll(){
-      var my=++running;$("agOut").textContent="";
+      var my=++running;cfg.out.textContent="";
       var by={pay:[],credit:[],bank:[],tax:[],benefit:[],retire:[]};
       items.forEach(function(it){if(by[it.kind]&&!it.err&&!it.busy)by[it.kind].push(it.file)});
       by.pay.forEach(function(f,i){
@@ -2288,23 +2401,31 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
         docRun("benefit",[f],s4.out,api4);
       });
       if(by.retire.length){var s5=sec("Retirement / brokerage account");docRun("retire",by.retire.slice(0,3),s5.out,docApi);if(by.retire.length>3)s5.head.appendChild(mk("span","ags","Only the first 3 statements are read."))}
+      if(cfg.useAll&&(by.pay.length+(by.tax.length?1:0)+by.benefit.length)>=2){
+        var ua=mk("button","bubble","Use all numbers");ua.type="button";ua.style.margin="0 0 12px";
+        ua.addEventListener("click",function(){cfg.out.querySelectorAll("button.dr-use").forEach(function(b){b.click()})});
+        cfg.out.insertBefore(ua,cfg.out.firstChild);
+      }
     }
     function add(files){
       var fl=Array.prototype.slice.call(files||[]);if(!fl.length)return;
       fl=fl.slice(0,Math.max(0,MAXF-items.length));
       var fresh=fl.map(function(f){var it={file:f,id:++seq,kind:"",busy:true,auto:true};items.push(it);return it});
       track("agent_drop");render();
-      Promise.all(fresh.map(function(it){return sniff(it.file).then(function(r){it.busy=false;if(r.err){it.err=r.err;it.msg=r.msg}else it.kind=r.kind})})).then(function(){render();readAll()});
+      Promise.all(fresh.map(function(it){return sniff(it.file).then(function(r){it.busy=false;if(r.err){it.err=r.err;it.msg=r.msg}else if(cfg.allow&&r.kind&&!cfg.allow[r.kind]){var lb=ALLK.filter(function(k){return k[0]===r.kind})[0];it.err="other";it.msg="This looks like a "+(lb?lb[1].toLowerCase():"different document")+". Use the Vorelia box at the top for it."}else it.kind=r.kind})})).then(function(){render();readAll()});
     }
-    window.vkAgentAdd=add;
+    if(cfg.global)window.vkAgentAdd=add;
     function hosting(){var h=false;try{h=window.parent!==window&&!!parent.document.getElementById("vkAgentStrip")&&parent.matchMedia("(min-width:821px)").matches}catch(e){}box.classList.toggle("hosted",h)}
-    hosting();try{parent.addEventListener("resize",hosting)}catch(e){}
-    $("agBtn").addEventListener("click",function(){$("agFile").value="";$("agFile").click()});
-    $("agFile").addEventListener("change",function(){add($("agFile").files)});
+    if(cfg.hosting){hosting();try{parent.addEventListener("resize",hosting)}catch(e){}}
+    cfg.btn.addEventListener("click",function(){cfg.file.value="";cfg.file.click()});
+    cfg.file.addEventListener("change",function(){add(cfg.file.files)});
     ["dragenter","dragover"].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.add("over")})});
     ["dragleave","drop"].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();if(ev==="drop"||e.target===box)box.classList.remove("over")})});
     box.addEventListener("drop",function(e){if(e.dataTransfer)add(e.dataTransfer.files)});
-  })();
+    return{add:add};
+  }
+  makeRouter({box:$("agent"),btn:$("agBtn"),file:$("agFile"),list:$("agList"),out:$("agOut"),global:true,hosting:true});
+  makeRouter({box:$("incUp"),btn:$("incUpBtn"),file:$("incUpFile"),list:$("incUpList"),out:$("incUpOut"),max:6,allow:{pay:1,tax:1,benefit:1},useAll:true});
   $("assetsList").addEventListener("input",function(){recompute()});
   $("assetsList").addEventListener("change",function(){recompute()});
   $("resUpbList").addEventListener("input",function(e){var m=/^resUpb(\d+)$/.exec(e.target.id);if(m){var o=$("own"+m[1]+"Upb");if(o)o.value=e.target.value}});
@@ -2341,7 +2462,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
       if(isG){
         var dep=gd==="yes",atc=gd==="no"&&gc==="yes";
         if(dep)giftD+=a;else if(atc)giftC+=a;else if(gd==="no"&&gc==="no")giftNo+=a;
-        $(t+"After").textContent="\u2014";
+        $(t+"After").textContent="—";
         $(t+"Note").textContent=dep?"Received and deposited: please confirm these funds are already included in the balance of the checking or savings account you listed. They are not counted again here, so nothing is counted twice.":(atc?"To be received at closing: counted as a credit toward your cash required at closing (see Cash Required at Closing).":((gd==="no"&&gc==="no")?"Not counted. If the gift will be received at closing, choose Yes under \u201cGift to be received at closing?\u201d and it will be credited at closing. Once it is deposited, make sure it is included in your checking or savings balance.":""));
         items.push({id:id,type:ASSET[k][0],liquid:false,earnest:false,gift:true,dep:dep,atClose:atc,amt:a,used:0,lq:0,nl:0,lqOwn:0});
         return;
@@ -2590,7 +2711,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     $("txnSource").textContent=savedTxn?"Carried over from your payment analyzer. You can change them here.":"Choose these here, or complete the payment analyzer and they will carry over.";
     $("paymentSource").textContent = usingSaved
       ? "Carried over from your payment analyzer ("+pmtYears+"-year term). Adjust the loan amount or rate below to see how it changes your ratios."
-      : "No payment found from the analyzer yet \u2014 enter a loan amount and rate directly, or go use the payment analyzer first.";
+      : "No payment found from the analyzer yet — enter a loan amount and rate directly, or go use the payment analyzer first.";
   }
 
   // ---- LTV / CLTV ----
@@ -2771,7 +2892,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
         :"")+"This comes from your Schedule E rental income, after the rental payment. A rental that earns a profit stays in your income. To change this, edit the rental figures under Self-employed income.";
     }
     $("debtsTotalLine").textContent="Total other monthly debts: "+usd.format(debts)+"/mo"+(dt.excluded>0?" (leaving out "+usd.format(dt.excluded)+"/mo you marked)":"")+(rentalLoss>0?" (includes "+usd.format(rentalLoss)+"/mo rental loss from Schedule E)":"")+(oc.debt>0?" (includes "+usd.format(oc.debt)+"/mo payments on other properties)":"")+(dt.moved>0?" (leaving out "+usd.format(dt.moved)+"/mo you chose to deduct from income)":"");
-    renderRentals();
+    renderRentals();paintSubs();
     var shortPct = income>0 ? dt.shortTotal/income*100 : 0;
     var sw=$("debtsShortWarn");
     if(dt.shortTotal>0&&shortPct>SHORT_DEBT_WARN_PCT){
@@ -2845,7 +2966,7 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
     if(l.type)bits.push(l.type);
     if(l.national&&l.hqState)bits.push("Headquartered in "+stateName(l.hqState));
     if(l.nmls)bits.push("NMLS #"+l.nmls);
-    if(bits.length){var meta=document.createElement("p");meta.className="k";meta.textContent=bits.join(" \u00b7 ");titleBox.appendChild(meta)}
+    if(bits.length){var meta=document.createElement("p");meta.className="k";meta.textContent=bits.join(" · ");titleBox.appendChild(meta)}
     head.appendChild(titleBox);
     card.appendChild(head);
     var anyLocHours=false;
@@ -3725,5 +3846,24 @@ input:focus,select:focus,textarea:focus{border-color:#0EA5E9!important;outline:1
 </script>
 <script src="/widget-aff.js"></script>
 <script src="/install-tip.js"></script>
+<script>
+(function(){
+  var ov=document.getElementById("gdOv"),dr=document.getElementById("gdDr"),last=null,emb=false;try{emb=!!window.__VKEMB&&!!window.frameElement&&!!parent.innerHeight}catch(e){}
+  if(!emb)document.body.classList.add("gdstd");
+  function place(){
+    if(!emb||dr.hidden)return;
+    try{var fr=window.frameElement,r=fr.getBoundingClientRect(),vh=parent.innerHeight,top=Math.max(0,-r.top),hh=Math.min(vh,fr.clientHeight-top);
+      dr.style.top=top+"px";dr.style.height=hh+"px";}catch(e){}
+  }
+  function sec(k){document.querySelectorAll("#gdDr .gds").forEach(function(s){var on=s.getAttribute("data-sec")===k;s.firstElementChild.setAttribute("aria-expanded",on);s.lastElementChild.hidden=!on})}
+  function openG(k,from){last=from||document.activeElement;sec(k);ov.hidden=false;dr.hidden=false;place();dr.querySelector(".gdb").scrollTop=0;document.getElementById("gdClose").focus()}
+  function closeG(){ov.hidden=true;dr.hidden=true;if(last&&last.focus)try{last.focus()}catch(e){}}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-guide]");if(b){e.preventDefault();openG(b.getAttribute("data-guide"),b);return}
+    var h=e.target.closest&&e.target.closest("#gdDr .gds>button");if(h){var s=h.parentNode,o=h.getAttribute("aria-expanded")==="true";h.setAttribute("aria-expanded",!o);s.lastElementChild.hidden=o}});
+  document.getElementById("gdClose").addEventListener("click",closeG);ov.addEventListener("click",closeG);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dr.hidden)closeG()});
+  if(emb){try{parent.addEventListener("scroll",place,{passive:true});parent.addEventListener("resize",place)}catch(e){}}
+})();
+</script>
 </body>
 </html>

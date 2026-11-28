@@ -272,7 +272,7 @@ function panel(out, title) {
 function foot(p, summary, onUse, out, canUse) {
   var f = h("div", "dr-foot"), s = h("b", "", summary); f.appendChild(s); f.appendChild(h("span", "dr-sp"));
   var c = h("button", "dr-btn ghost", "Cancel"); c.type = "button"; c.onclick = function () { out.textContent = ""; };
-  var u = h("button", "dr-btn", "Use these numbers"); u.type = "button"; u.onclick = function () { onUse(); };
+  var u = h("button", "dr-btn dr-use", "Use these numbers"); u.type = "button"; u.onclick = function () { onUse(); };
   f.appendChild(c); f.appendChild(u); p.appendChild(f);
   return { summary: s, use: u };
 }
