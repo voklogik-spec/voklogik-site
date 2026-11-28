@@ -201,6 +201,13 @@ input,select{font:500 1.05rem "Bricolage Grotesque",sans-serif;color:var(--ink);
 .source.srccard:first-of-type{border:1px solid var(--line)!important}
 .srchd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}.srchd strong{font:700 1rem "Bricolage Grotesque",sans-serif}
 .srcsub{font:700 .95rem "Geist Mono",ui-monospace,monospace;color:var(--ink);margin-left:auto;padding-right:12px;white-space:nowrap}.srchd .srcsub{padding-right:0}
+.ahd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:24px;margin:0 0 8px}.ahd .vkb{margin:0}
+.ar1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 12px}
+.ar2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 10px}
+.ar1 select,.ar2 select{font-size:.95rem!important;text-overflow:ellipsis;padding-right:26px}
+.ar1 .ro{box-sizing:border-box;height:44px;min-height:44px;padding:0 12px;border-radius:6px!important;font-size:1.05rem;line-height:1;display:flex;align-items:center}
+.aSum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 6px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#F8FAFC;font:500 .82rem "Geist Mono",ui-monospace,monospace;color:var(--ink)}.aSum i{font-style:normal;color:#94A3B8}.aSum .editlink{margin-left:auto;font-family:inherit}
+@media (max-width:640px){.ar1{grid-template-columns:repeat(2,minmax(0,1fr))}.ar1>.f:first-child{grid-column:1/-1}.ar2{grid-template-columns:1fr}}
 .docbox.incbox{display:none}[id$="employmentTotal"]{display:none}
 .source>.grid:has([id$="wageAmt"]),.source>.grid:has([id$="retAmt"]){grid-template-columns:7fr 5fr}
 .source{border-top:1px solid var(--line);padding:18px 0 4px;margin-top:14px}
@@ -835,9 +842,10 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <span class="rowright"><span class="rowvalue" id="assetsSummary">$0</span><span class="chev">&#9662;</span></span>
     </button>
     <div class="rowbody">
-      <div class="note" style="margin:0 0 14px"><strong>Good to know:</strong> Checking and savings are available right away. Retirement accounts, mutual funds and stocks may need to be sold or withdrawn (liquidated) if you need them for cash to close or your down payment. Taxes, penalties or market changes can apply, and lenders may count only part of some accounts. Your lender will ask for statements to verify balances.</div>
+      <div class="upbar" id="astUp"><div class="upt"><span class="uw">Auto-fill from bank or retirement statements (Up to 3 PDFs · Local parsing)</span><span class="hb">Have bank or retirement statements? Upload PDFs to pre-fill (read privately on your device)</span><button type="button" class="editlink uw" data-guide="f">Privacy &amp; rules</button><button type="button" class="editlink hb" data-guide="f">Asset &amp; Reserve Rules</button></div><button type="button" class="bubble" id="astUpBtn">Upload PDFs</button><input type="file" id="astUpFile" accept="application/pdf,.pdf" multiple hidden><div class="aglist" id="astUpList" aria-live="polite"></div></div>
+      <div id="astUpOut" aria-live="polite"></div>
       <div id="assetsList"></div>
-      <div class="docbox" id="docBank"><div class="dtx"><b>Have bank statements? Upload them to pre-fill.</b><span>PDF only, up to 3 files. Read on your device and never uploaded. Only the balance and dates are used, never the account number. You check every number first.</span></div><button type="button" class="bubble" id="docBankBtn">Upload statements</button><input type="file" id="docBankFile" accept="application/pdf,.pdf" multiple hidden></div>
+      <div class="docbox incbox" id="docBank"><div class="dtx"><b>Have bank statements? Upload them to pre-fill.</b><span>PDF only, up to 3 files. Read on your device and never uploaded. Only the balance and dates are used, never the account number. You check every number first.</span></div><button type="button" class="bubble" id="docBankBtn">Upload statements</button><input type="file" id="docBankFile" accept="application/pdf,.pdf" multiple hidden></div>
       <div id="docBankOut" aria-live="polite"></div>
       <button type="button" class="bubble" id="addAssetBtn" style="margin-top:6px">+ Add an account</button>
       <p class="srctotal" id="assetsTotalLine"></p>
@@ -1039,6 +1047,12 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <p><b>Zero server uploads.</b> Files are parsed strictly inside your browser’s local memory.</p>
       <p><b>Data extracted.</b> Only account type, balance, monthly payment, and late-payment history are read.</p>
       <p><b>Data ignored.</b> Names, addresses, SSNs, and account numbers are stripped or ignored, and you review every number before it applies.</p></div></div>
+    <div class="gds" data-sec="f"><button type="button" aria-expanded="false">F. Asset &amp; reserve rules</button><div class="gdc" hidden>
+      <p><b>Liquid or not.</b> Checking and savings are available right away. Retirement accounts, mutual funds and stocks may need to be sold or withdrawn (liquidated) if you need them for cash to close or your down payment.</p>
+      <p><b>Taxes and penalties.</b> Taxes, penalties or market changes can apply, and lenders may count only part of some accounts.</p>
+      <p><b>Reserve percentage.</b> Count toward reserves (%) applies to the part you would not sell. Lenders often count about 70% of stocks and funds and 60% of retirement accounts. Your lender decides. Qualifying reserves = (balance − amount liquidated) × reserve %.</p>
+      <p><b>Verification.</b> Your lender will ask for statements to verify balances.</p>
+      <p><b>Privacy.</b> Statement PDFs are read in your browser and never uploaded. Only the balance and dates are used, never the account number, and you check every number before it applies.</p></div></div>
     <div class="gds" data-sec="e"><button type="button" aria-expanded="false">E. Income uploads: privacy &amp; supported forms</button><div class="gdc" hidden>
       <p><b>How it works.</b> Drop your PDFs in the bar. Each file is sorted by type, read on your device, and shown for you to check. Use the numbers you want, or Use all numbers when you add more than one document. The matching income sources turn on and fill in below.</p>
       <p><b>Supported forms.</b> Pay stubs, Form 1040, Schedule C, Schedule E, K-1 (1065 and 1120-S), Form 1120, IRS tax transcripts, and Social Security or pension award letters. Up to 6 PDFs at a time.</p>
@@ -2070,21 +2084,20 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
   function assetTemplate(id){
     var t="ast"+id;
     return ''
-      +'<div class="debtwrap" id="'+t+'Wrap"><div class="debtline astline">'
+      +'<div class="debtwrap" id="'+t+'Wrap"><div class="ahd" id="'+t+'Hd"><span></span><button type="button" class="editlink" data-removeasset="'+id+'" aria-label="Remove this account">Remove</button></div>'
+      +'<div class="ar1">'
       +'<div class="f"><label for="'+t+'Type">Account type</label><select id="'+t+'Type">'
       +Object.keys(ASSET).map(function(k){return '<option value="'+k+'">'+ASSET[k][0]+'</option>'}).join("")+'</select></div>'
-      +'<div class="f"><label for="'+t+'Amt">Balance ($)</label><input id="'+t+'Amt" type="number" inputmode="decimal" min="0" step="500" placeholder="0"></div>'
-      +'<div class="f"><label>Balance after reserves ($)</label><div class="ro" id="'+t+'After">—</div></div>'
-      +'<button type="button" class="editlink" data-removeasset="'+id+'" aria-label="Remove this account">Remove</button></div>'
+      +'<div class="f"><label for="'+t+'Amt">Balance Current ($)</label><input id="'+t+'Amt" type="number" inputmode="decimal" min="0" step="500" placeholder="0"></div>'
+      +'<div class="f"><label>Balance Available ($)</label><div class="ro" id="'+t+'After">\u2014</div></div></div>'
       +'<div class="f" id="'+t+'PaidField" hidden style="margin:0 0 12px"><label for="'+t+'Paid">Has this been paid and cleared?</label><select id="'+t+'Paid"><option value="no">Not yet paid</option><option value="yes">Yes, paid and cleared</option></select></div>'
       +'<div class="f" id="'+t+'GiftDepField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift received and deposited?</span><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="no">No</label></div></div>'
       +'<div class="f" id="'+t+'GiftCloseField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift to be received at closing?</span><label class="rdo"><input type="radio" name="'+t+'GiftClose" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftClose" value="no">No</label></div></div>'
-      +'<div class="debtline astliq" id="'+t+'LiqField" hidden>'
-      +'<div class="f"><label for="'+t+'LMode">If you would sell or withdraw some of it</label><select id="'+t+'LMode"><option value="none">Do not count it as liquid</option><option value="pct">Count a % of the balance</option><option value="amt">Count a dollar amount</option></select></div>'
-      +'<div class="f" id="'+t+'LValF" hidden><label for="'+t+'LVal" id="'+t+'LValL">Percent of balance (%)</label><input id="'+t+'LVal" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></div>'
-      +'<div class="f"><label>Counted as liquid</label><div class="ro" id="'+t+'LOut">$0</div></div>'
-      +'<div class="f"><label for="'+t+'RPct">Count toward reserves (%)</label><input id="'+t+'RPct" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="e.g. 70"><small class="k" style="display:block;margin-top:4px">Applies to the part you would not sell. Lenders often count about 70% of stocks and funds and 60% of retirement accounts. Your lender decides.</small></div>'
-      +'<div class="f"><label>Counted for reserves</label><div class="ro" id="'+t+'ROut">$0</div></div></div>'
+      +'<div id="'+t+'LiqField" hidden><div class="ar2">'
+      +'<div class="f"><label for="'+t+'LMode">Liquidation plan</label><select id="'+t+'LMode"><option value="none">Do not count it as liquid</option><option value="pct">Count a % of the balance</option><option value="amt">Count a dollar amount</option></select></div>'
+      +'<div class="f"><label for="'+t+'RPct">Count toward reserves (%)</label><input id="'+t+'RPct" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="e.g. 70"></div></div>'
+      +'<div class="f" id="'+t+'LValF" hidden style="margin:0 0 10px;max-width:50%"><label for="'+t+'LVal" id="'+t+'LValL">Percent of balance (%)</label><input id="'+t+'LVal" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></div>'
+      +'<p class="aSum"><span id="'+t+'SL"></span><i aria-hidden="true">\u00b7</i><span id="'+t+'SR"></span><button type="button" class="editlink" data-guide="f">Asset &amp; Reserve Rules</button></p></div>'
       +'<p class="k" id="'+t+'Note" style="margin:0"></p></div>';
   }
   function addAsset(skip){
@@ -2123,7 +2136,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       if(tg&&!tg.hidden){var sp=tg.firstElementChild;if(sp)tg.insertBefore(vkEl("vkb",txt,o.ed),sp.nextSibling)}
       else if(h&&h.parentNode)h.parentNode.insertBefore(vkEl("vkb",txt,o.ed),h.nextSibling);
     });
-    Object.keys(ast).forEach(function(k){var w=$("ast"+k+"Wrap");if(w)w.insertBefore(vkEl("vkb ln","From "+(ast[k].r?"retirement":"bank")+" statement"+(ast[k].ed?" \u2013 edited":""),ast[k].ed),w.firstChild)});
+    Object.keys(ast).forEach(function(k){var w=$("ast"+k+"Hd");if(w)w.insertBefore(vkEl("vkb","From "+(ast[k].r?"retirement":"bank")+" statement"+(ast[k].ed?" \u2013 edited":""),ast[k].ed),w.firstChild)});
     var il=document.querySelector('[data-row="rowIncome"] .rowlabel'),al=document.querySelector('[data-row="rowAssets"] .rowlabel');
     if(anyInc&&il)il.appendChild(vkEl("vkd",anyInc.ed?"Some numbers edited after upload":"Filled from a document",anyInc.ed));
     Object.keys(dbt).forEach(function(k){var w=$("debt"+k+"Wrap");if(w)w.insertBefore(vkEl("vkb ln","From credit report"+(dbt[k].ed?" \u2013 edited":""),dbt[k].ed),w.firstChild)});
@@ -2425,6 +2438,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
     return{add:add};
   }
   makeRouter({box:$("agent"),btn:$("agBtn"),file:$("agFile"),list:$("agList"),out:$("agOut"),global:true,hosting:true});
+  makeRouter({box:$("astUp"),btn:$("astUpBtn"),file:$("astUpFile"),list:$("astUpList"),out:$("astUpOut"),max:3,allow:{bank:1,retire:1}});
   makeRouter({box:$("incUp"),btn:$("incUpBtn"),file:$("incUpFile"),list:$("incUpList"),out:$("incUpOut"),max:6,allow:{pay:1,tax:1,benefit:1},useAll:true});
   $("assetsList").addEventListener("input",function(){recompute()});
   $("assetsList").addEventListener("change",function(){recompute()});
@@ -2439,7 +2453,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       $(t+"PaidField").hidden=!isE;$(t+"LiqField").hidden=fl!==0;
       var gdEl=document.querySelector('input[name="'+t+'GiftDep"]:checked'),gcEl=document.querySelector('input[name="'+t+'GiftClose"]:checked'),gd=gdEl?gdEl.value:"",gc=gcEl?gcEl.value:"";
       $(t+"GiftDepField").hidden=!isG;$(t+"GiftCloseField").hidden=!(isG&&gd==="no");
-      var lbl=document.querySelector('label[for="'+t+'Amt"]');if(lbl)lbl.textContent=isE?"Earnest money amount ($)":(isG?"Gift amount ($)":"Balance ($)");
+      var lbl=document.querySelector('label[for="'+t+'Amt"]');if(lbl)lbl.textContent=isE?"Earnest money amount ($)":(isG?"Gift amount ($)":"Balance Current ($)");
       if(fl===0){
         var mode=$(t+"LMode").value,lv=n(t+"LVal");
         $(t+"LValF").hidden=mode==="none";
@@ -2449,9 +2463,9 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
         if(old===null){if(rpE.value==="")rpE.value=rdef}else if(old!==String(rdef)&&(rpE.value===""||rpE.value===old))rpE.value=rdef;
         rpE.setAttribute("data-def",String(rdef));
         var rpv=parseFloat(rpE.value);RP=isFinite(rpv)?Math.max(0,Math.min(100,rpv)):rdef;
-        $(t+"ROut").textContent=usd.format((a-Lq)*RP/100);
+        $(t+"SL").textContent="Liquidated for cash to close: "+usd.format(Lq);
+        $(t+"SR").textContent="Qualifying reserves ("+RP+"%): "+usd.format((a-Lq)*RP/100);
       }
-      $(t+"LOut").textContent=usd.format(Lq);
       if(isE){
         var paid=$(t+"Paid").value==="yes";if(paid)earn+=a;else earnNo+=a;
         $(t+"After").textContent="—";
@@ -2467,7 +2481,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
         items.push({id:id,type:ASSET[k][0],liquid:false,earnest:false,gift:true,dep:dep,atClose:atc,amt:a,used:0,lq:0,nl:0,lqOwn:0});
         return;
       }
-      $(t+"After").textContent=usd.format(a);
+      $(t+"After").textContent=usd.format(isL?a:(a-Lq)*RP/100);
       if(isL)liq+=a;else{liq+=Lq;non+=a-Lq;nonR+=(a-Lq)*RP/100}
       items.push({id:id,type:ASSET[k][0],liquid:isL,earnest:false,amt:a,used:0,lq:isL?a:Lq,nl:isL?0:a-Lq,nlR:isL?0:(a-Lq)*RP/100,rp:RP,lqOwn:isL?0:Lq});
     });
@@ -2519,7 +2533,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       if(x.earnest||x.gift)return;
       var t="ast"+x.id,note=x.liquid?"Liquid: available right away.":(x.lqOwn>0?("You counted "+usd.format(x.lqOwn)+" of this as liquid (after selling or withdrawing). The other "+usd.format(x.nl)+" stays non-liquid."):"Non-liquid: may need to be liquidated to use for cash to close or a down payment. Use the box \"If you would sell or withdraw some of it\" to count the part you would sell or withdraw.");
       x.note=note;$(t+"Note").textContent="";
-      $(t+"After").textContent=usd.format(x.amt-(x.ex||0)-x.used);
+      $(t+"After").textContent=usd.format(x.liquid?x.amt-(x.ex||0):(x.nlR||0));
     });
     assetsInfo={liquid:liq,nonliquid:non,nonliquidR:nonR,items:items,reserved:covered,avail:tot-covered,earnest:earn,earnestPending:earnNo,giftClose:giftC,giftDep:giftD,giftPending:giftNo,ldExcl:ldx};
     $("assetsSummary").textContent=usd.format(tot-covered);
