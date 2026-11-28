@@ -201,13 +201,24 @@ input,select{font:500 1.05rem "Bricolage Grotesque",sans-serif;color:var(--ink);
 .source.srccard:first-of-type{border:1px solid var(--line)!important}
 .srchd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}.srchd strong{font:700 1rem "Bricolage Grotesque",sans-serif}
 .srcsub{font:700 .95rem "Geist Mono",ui-monospace,monospace;color:var(--ink);margin-left:auto;padding-right:12px;white-space:nowrap}.srchd .srcsub{padding-right:0}
-.ahd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:24px;margin:0 0 8px}.ahd .vkb{margin:0}
-.ar1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 12px}
-.ar2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 10px}
-.ar1 select,.ar2 select{font-size:.95rem!important;text-overflow:ellipsis;padding-right:26px}
-.ar1 .ro{box-sizing:border-box;height:44px;min-height:44px;padding:0 12px;border-radius:6px!important;font-size:1.05rem;line-height:1;display:flex;align-items:center}
-.aSum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 6px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#F8FAFC;font:500 .82rem "Geist Mono",ui-monospace,monospace;color:var(--ink)}.aSum i{font-style:normal;color:#94A3B8}.aSum .editlink{margin-left:auto;font-family:inherit}
-@media (max-width:640px){.ar1{grid-template-columns:repeat(2,minmax(0,1fr))}.ar1>.f:first-child{grid-column:1/-1}.ar2{grid-template-columns:1fr}}
+.acard{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.acard.acol .abody{display:none}
+.asm{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.asl{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.asl .vkb{margin:0}
+.asn{font:700 1rem "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.asr{display:flex;align-items:center;gap:12px;flex:none}.asr .editlink{font-size:.85rem}
+.ast{font:700 1rem var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+.asub{margin:4px 0 0;font:500 .82rem var(--ui);font-variant-numeric:tabular-nums;color:var(--muted)}
+.abody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ar2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 12px}
+.ar2 select{font-size:.95rem!important;text-overflow:ellipsis;padding-right:26px}
+.ar2 .ro{box-sizing:border-box;height:44px;min-height:44px;padding:0 12px;border-radius:6px!important;font-size:1.05rem;line-height:1;display:flex;align-items:center;font-variant-numeric:tabular-nums;font-weight:700;background:#F1F5F9;border:1px solid var(--line)}
+.aSum{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 6px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#F8FAFC;font:500 .85rem var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}.aSum .editlink{margin-left:auto}
+.aacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}.aacts .rlgwrap{flex-basis:100%}
+.aacts .rlgwrap>.logicbtn,#rlgWrapA>.logicbtn{margin:0;padding:0;border:0;background:none;font:600 .85rem var(--ui);letter-spacing:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+#rlgWrapA>.logicbtn[aria-expanded=true]{background:none;color:var(--ink)}
+.rowl2{display:flex;flex-direction:column;gap:2px;min-width:0}.rowsub{font:500 .78rem var(--ui);font-variant-numeric:tabular-nums;color:var(--muted)}.rowsub:empty{display:none}
+@media (max-width:340px){.ar2{grid-template-columns:1fr}}
 .docbox.incbox{display:none}[id$="employmentTotal"]{display:none}
 .source>.grid:has([id$="wageAmt"]),.source>.grid:has([id$="retAmt"]){grid-template-columns:7fr 5fr}
 .source{border-top:1px solid var(--line);padding:18px 0 4px;margin-top:14px}
@@ -838,7 +849,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
   <!-- Assets -->
   <div class="row" id="rowAssets">
     <button type="button" class="rowhead" data-row="rowAssets">
-      <span class="rowlabel">Total Assets</span>
+      <span class="rowl2"><span class="rowlabel">Total Assets</span><span class="rowsub" id="assetsSub"></span></span>
       <span class="rowright"><span class="rowvalue" id="assetsSummary">$0</span><span class="chev">&#9662;</span></span>
     </button>
     <div class="rowbody">
@@ -847,12 +858,12 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <div id="assetsList"></div>
       <div class="docbox incbox" id="docBank"><div class="dtx"><b>Have bank statements? Upload them to pre-fill.</b><span>PDF only, up to 3 files. Read on your device and never uploaded. Only the balance and dates are used, never the account number. You check every number first.</span></div><button type="button" class="bubble" id="docBankBtn">Upload statements</button><input type="file" id="docBankFile" accept="application/pdf,.pdf" multiple hidden></div>
       <div id="docBankOut" aria-live="polite"></div>
-      <button type="button" class="bubble" id="addAssetBtn" style="margin-top:6px">+ Add an account</button>
+      <div class="aacts"><button type="button" class="bubble" id="addAssetBtn" style="margin:0">+ Add an account</button><div class="rlgwrap" id="rlgWrapA" hidden style="margin:0;display:contents"></div></div>
       <p class="srctotal" id="assetsTotalLine"></p>
-      <p class="k" id="assetsUseLine" style="margin:4px 0 0;font-size:.8rem"></p><div class="rlgwrap" id="rlgWrapA" hidden></div>
+      <p class="k" id="assetsUseLine" style="margin:4px 0 0;font-size:.8rem"></p>
       <div class="f" style="margin-top:16px"><label>Do you have any large deposits?</label>
         <div class="plainradio" role="radiogroup"><label><input type="radio" name="largeDep" value="no" checked>No</label><label><input type="radio" name="largeDep" value="yes">Yes</label></div>
-        <p class="k" id="largeDepNote" hidden style="margin:8px 0 0;font-size:.8rem"></p><div id="ldList"></div><div class="rlgwrap" id="rlgWrapD"></div></div>
+        <p class="k" id="largeDepNote" hidden style="margin:8px 0 0;font-size:.8rem"></p><div id="ldList"></div><div class="rlgwrap" id="rlgWrapD" hidden></div></div>
       <button type="button" class="editlink" id="assetsDone" style="margin-top:14px">Done &#8594;</button>
     </div>
   </div>
@@ -1050,7 +1061,8 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
     <div class="gds" data-sec="f"><button type="button" aria-expanded="false">F. Asset &amp; reserve rules</button><div class="gdc" hidden>
       <p><b>Liquid or not.</b> Checking and savings are available right away. Retirement accounts, mutual funds and stocks may need to be sold or withdrawn (liquidated) if you need them for cash to close or your down payment.</p>
       <p><b>Taxes and penalties.</b> Taxes, penalties or market changes can apply, and lenders may count only part of some accounts.</p>
-      <p><b>Reserve percentage.</b> Count toward reserves (%) applies to the part you would not sell. Lenders often count about 70% of stocks and funds and 60% of retirement accounts. Your lender decides. Qualifying reserves = (balance − amount liquidated) × reserve %.</p>
+      <p><b>Reserve percentage.</b> Reserve haircut (%) applies to the part you would not sell. Lenders often count about 70% of stocks and funds and 60% of retirement accounts. Your lender decides. Qualifying reserves = (balance − amount liquidated) × reserve %.</p>
+      <p><b>Large deposits.</b> A deposit larger than 50% of your gross monthly income is usually treated as a large deposit. Lenders often ask for a statement and a short explanation for each one, so have them ready. Deposits from an employer, the IRS or Social Security may not need verification, at the lender&rsquo;s discretion.</p>
       <p><b>Verification.</b> Your lender will ask for statements to verify balances.</p>
       <p><b>Privacy.</b> Statement PDFs are read in your browser and never uploaded. Only the balance and dates are used, never the account number, and you check every number before it applies.</p></div></div>
     <div class="gds" data-sec="e"><button type="button" aria-expanded="false">E. Income uploads: privacy &amp; supported forms</button><div class="gdc" hidden>
@@ -2084,21 +2096,24 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
   function assetTemplate(id){
     var t="ast"+id;
     return ''
-      +'<div class="debtwrap" id="'+t+'Wrap"><div class="ahd" id="'+t+'Hd"><span></span><button type="button" class="editlink" data-removeasset="'+id+'" aria-label="Remove this account">Remove</button></div>'
-      +'<div class="ar1">'
-      +'<div class="f"><label for="'+t+'Type">Account type</label><select id="'+t+'Type">'
+      +'<div class="acard" id="'+t+'Wrap"><div class="asm"><div class="asl"><span class="asn" id="'+t+'Ttl">Checking</span><span id="'+t+'Hd"></span></div>'
+      +'<div class="asr"><b class="ast" id="'+t+'Tot">$0.00</b><button type="button" class="editlink" data-editasset="'+id+'" aria-expanded="true">Edit</button><button type="button" class="editlink" data-removeasset="'+id+'" aria-label="Remove this account">Remove</button></div></div>'
+      +'<p class="asub" id="'+t+'Sub" hidden></p>'
+      +'<div class="abody" id="'+t+'Body">'
+      +'<div class="f" style="margin:0 0 12px"><label for="'+t+'Type">Account type</label><select id="'+t+'Type">'
       +Object.keys(ASSET).map(function(k){return '<option value="'+k+'">'+ASSET[k][0]+'</option>'}).join("")+'</select></div>'
-      +'<div class="f"><label for="'+t+'Amt">Balance Current ($)</label><input id="'+t+'Amt" type="number" inputmode="decimal" min="0" step="500" placeholder="0"></div>'
-      +'<div class="f"><label>Balance Available ($)</label><div class="ro" id="'+t+'After">\u2014</div></div></div>'
+      +'<div class="ar2">'
+      +'<div class="f"><label for="'+t+'Amt">Current balance ($)</label><input id="'+t+'Amt" type="number" inputmode="decimal" min="0" step="500" placeholder="0"></div>'
+      +'<div class="f"><label>Available for reserves ($)</label><div class="ro" id="'+t+'After">\u2014</div></div></div>'
       +'<div class="f" id="'+t+'PaidField" hidden style="margin:0 0 12px"><label for="'+t+'Paid">Has this been paid and cleared?</label><select id="'+t+'Paid"><option value="no">Not yet paid</option><option value="yes">Yes, paid and cleared</option></select></div>'
       +'<div class="f" id="'+t+'GiftDepField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift received and deposited?</span><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="no">No</label></div></div>'
       +'<div class="f" id="'+t+'GiftCloseField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift to be received at closing?</span><label class="rdo"><input type="radio" name="'+t+'GiftClose" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftClose" value="no">No</label></div></div>'
       +'<div id="'+t+'LiqField" hidden><div class="ar2">'
       +'<div class="f"><label for="'+t+'LMode">Liquidation plan</label><select id="'+t+'LMode"><option value="none">Do not count it as liquid</option><option value="pct">Count a % of the balance</option><option value="amt">Count a dollar amount</option></select></div>'
-      +'<div class="f"><label for="'+t+'RPct">Count toward reserves (%)</label><input id="'+t+'RPct" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="e.g. 70"></div></div>'
-      +'<div class="f" id="'+t+'LValF" hidden style="margin:0 0 10px;max-width:50%"><label for="'+t+'LVal" id="'+t+'LValL">Percent of balance (%)</label><input id="'+t+'LVal" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></div>'
-      +'<p class="aSum"><span id="'+t+'SL"></span><i aria-hidden="true">\u00b7</i><span id="'+t+'SR"></span><button type="button" class="editlink" data-guide="f">Asset &amp; Reserve Rules</button></p></div>'
-      +'<p class="k" id="'+t+'Note" style="margin:0"></p></div>';
+      +'<div class="f"><label for="'+t+'RPct">Reserve haircut (%)</label><input id="'+t+'RPct" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="e.g. 70"></div></div>'
+      +'<div class="ar2" id="'+t+'LValF" hidden><div class="f"><label for="'+t+'LVal" id="'+t+'LValL">Percent of balance (%)</label><input id="'+t+'LVal" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></div></div>'
+      +'<p class="aSum"><span id="'+t+'SL"></span><span id="'+t+'SR"></span><button type="button" class="editlink" data-guide="f">Reserve rules</button></p></div>'
+      +'<p class="k" id="'+t+'Note" style="margin:0"></p></div></div>';
   }
   function addAsset(skip){
     assetSeq++;var id=assetSeq;
@@ -2108,9 +2123,18 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
     $("ast"+id+"Wrap").querySelector("[data-removeasset]").addEventListener("click",function(){
       assetLines=assetLines.filter(function(x){return x!==id});$("ast"+id+"Wrap").remove();recompute();
     });
+    $("ast"+id+"Wrap").querySelector("[data-editasset]").addEventListener("click",function(){assetOpenSet(id,$("ast"+id+"Wrap").classList.contains("acol"))});
     if(!skip)recompute();
   }
-  $("addAssetBtn").addEventListener("click",function(){addAsset()});
+  function assetOpenSet(id,open){
+    var w=$("ast"+id+"Wrap");if(!w)return;
+    w.classList.toggle("acol",!open);
+    var b=w.querySelector("[data-editasset]");b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Close":"Edit";
+  }
+  $("addAssetBtn").addEventListener("click",function(){
+    assetLines.forEach(function(x){if(n("ast"+x+"Amt")>0)assetOpenSet(x,false)});
+    addAsset();
+  });
   // ---- upload a pay stub or bank statements (read on this device by /doc-read.js) ----
   var docMod=null;
   function docLoad(){return docMod||(docMod=import("/doc-read.js").catch(function(e){docMod=null;throw e}))}
@@ -2446,6 +2470,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
   $("rowReserves").addEventListener("input",function(){recompute()});
   $("rowReserves").addEventListener("change",function(){recompute()});
   var resInfo={months:0};
+  function asSum(t,tot,sub){$(t+"Tot").textContent=tot;var e=$(t+"Sub");e.textContent=sub;e.hidden=false}
   function assetsCalc(){
     var liq=0,non=0,nonR=0,earn=0,earnNo=0,giftC=0,giftD=0,giftNo=0,items=[];
     assetLines.forEach(function(id){
@@ -2453,22 +2478,24 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       $(t+"PaidField").hidden=!isE;$(t+"LiqField").hidden=fl!==0;
       var gdEl=document.querySelector('input[name="'+t+'GiftDep"]:checked'),gcEl=document.querySelector('input[name="'+t+'GiftClose"]:checked'),gd=gdEl?gdEl.value:"",gc=gcEl?gcEl.value:"";
       $(t+"GiftDepField").hidden=!isG;$(t+"GiftCloseField").hidden=!(isG&&gd==="no");
-      var lbl=document.querySelector('label[for="'+t+'Amt"]');if(lbl)lbl.textContent=isE?"Earnest money amount ($)":(isG?"Gift amount ($)":"Balance Current ($)");
+      var lbl=document.querySelector('label[for="'+t+'Amt"]');if(lbl)lbl.textContent=isE?"Earnest money amount ($)":(isG?"Gift amount ($)":"Current balance ($)");
+      $(t+"Ttl").textContent=ASSET[k][0];
       if(fl===0){
         var mode=$(t+"LMode").value,lv=n(t+"LVal");
         $(t+"LValF").hidden=mode==="none";
-        $(t+"LValL").textContent=mode==="pct"?"Percent of balance (%)":"Amount you would have, after taxes or penalties ($)";
+        $(t+"LValL").textContent=mode==="pct"?"Percent of balance (%)":"Net cash after taxes/penalties ($)";
         Lq=mode==="pct"?a*Math.min(lv,100)/100:(mode==="amt"?Math.min(lv,a):0);
         var rpE=$(t+"RPct"),rdef=RDEF[k]!=null?RDEF[k]:100,old=rpE.getAttribute("data-def");
         if(old===null){if(rpE.value==="")rpE.value=rdef}else if(old!==String(rdef)&&(rpE.value===""||rpE.value===old))rpE.value=rdef;
         rpE.setAttribute("data-def",String(rdef));
         var rpv=parseFloat(rpE.value);RP=isFinite(rpv)?Math.max(0,Math.min(100,rpv)):rdef;
-        $(t+"SL").textContent="Liquidated for cash to close: "+usd.format(Lq);
-        $(t+"SR").textContent="Qualifying reserves ("+RP+"%): "+usd.format((a-Lq)*RP/100);
+        $(t+"SL").textContent="Cash to close: "+usd.format(Lq);
+        $(t+"SR").textContent="Remaining "+usd.format(a-Lq)+" \u00d7 "+RP+"% = "+usd.format((a-Lq)*RP/100);
       }
       if(isE){
         var paid=$(t+"Paid").value==="yes";if(paid)earn+=a;else earnNo+=a;
         $(t+"After").textContent="—";
+        asSum(t,"—","Amount "+usd.format(a)+" · "+(paid?"Paid, credited at closing":"Not counted until paid"));
         $(t+"Note").textContent=paid?"Paid and cleared: counted as a credit toward your cash required at closing (see Cash Required at Closing). It is not counted again as a liquid asset.":"Not paid yet, so it is not counted here. Keep these funds in your checking or savings until you pay it. They count as liquid there.";
         items.push({id:id,type:ASSET[k][0],liquid:false,earnest:true,paid:paid,amt:a,used:0,lq:0,nl:0,lqOwn:0});
         return;
@@ -2477,6 +2504,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
         var dep=gd==="yes",atc=gd==="no"&&gc==="yes";
         if(dep)giftD+=a;else if(atc)giftC+=a;else if(gd==="no"&&gc==="no")giftNo+=a;
         $(t+"After").textContent="—";
+        asSum(t,"—","Amount "+usd.format(a)+" · "+(dep?"Already in your deposits":(atc?"Credited at closing":"Not counted")));
         $(t+"Note").textContent=dep?"Received and deposited: please confirm these funds are already included in the balance of the checking or savings account you listed. They are not counted again here, so nothing is counted twice.":(atc?"To be received at closing: counted as a credit toward your cash required at closing (see Cash Required at Closing).":((gd==="no"&&gc==="no")?"Not counted. If the gift will be received at closing, choose Yes under \u201cGift to be received at closing?\u201d and it will be credited at closing. Once it is deposited, make sure it is included in your checking or savings balance.":""));
         items.push({id:id,type:ASSET[k][0],liquid:false,earnest:false,gift:true,dep:dep,atClose:atc,amt:a,used:0,lq:0,nl:0,lqOwn:0});
         return;
@@ -2534,9 +2562,12 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       var t="ast"+x.id,note=x.liquid?"Liquid: available right away.":(x.lqOwn>0?("You counted "+usd.format(x.lqOwn)+" of this as liquid (after selling or withdrawing). The other "+usd.format(x.nl)+" stays non-liquid."):"Non-liquid: may need to be liquidated to use for cash to close or a down payment. Use the box \"If you would sell or withdraw some of it\" to count the part you would sell or withdraw.");
       x.note=note;$(t+"Note").textContent="";
       $(t+"After").textContent=usd.format(x.liquid?x.amt-(x.ex||0):(x.nlR||0));
+      if(x.liquid){var lc=x.amt-(x.ex||0);asSum(t,usd.format(lc),"Balance "+usd.format(x.amt)+(x.ex>0?" · Large deposits excluded "+usd.format(x.ex):"")+" · Cash "+usd.format(lc))}
+      else asSum(t,usd.format(x.lqOwn+(x.nlR||0)),"Balance "+usd.format(x.amt)+" · Cash "+usd.format(x.lqOwn)+" · Reserves ("+x.rp+"%) "+usd.format(x.nlR||0));
     });
     assetsInfo={liquid:liq,nonliquid:non,nonliquidR:nonR,items:items,reserved:covered,avail:tot-covered,earnest:earn,earnestPending:earnNo,giftClose:giftC,giftDep:giftD,giftPending:giftNo,ldExcl:ldx};
-    $("assetsSummary").textContent=usd.format(tot-covered);
+    $("assetsSummary").textContent=usd.format(liq+nonR);
+    $("assetsSub").textContent=(liq+nonR>0)?usd.format(liq)+" liquid \u00b7 "+usd.format(nonR)+" reserves":"";
     var eTxt=earn>0?" Earnest money already paid, credited at closing: "+usd.format(earn)+".":"";
     if(giftC>0)eTxt+=" Gift to be received at closing, credited at closing: "+usd.format(giftC)+".";
     $("assetsTotalLine").textContent="";
@@ -2699,12 +2730,12 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
     [["rlgWrapR",true,"Reserves"],["rlgWrapA",(tot>0||ai.earnest>0||ai.giftClose>0),"Assets"]].forEach(function(c){
       var w=$(c[0]);if(!w)return;
       if(!c[1]){w.hidden=true;w.innerHTML="";return}
-      w.innerHTML='<button type="button" class="logicbtn" data-rlg="1" aria-expanded="'+rlgOpen+'">[View Underwriting Logic]</button>'+(rlgOpen?body(c[2]):"");
+      w.innerHTML='<button type="button" class="logicbtn" data-rlg="1" aria-expanded="'+rlgOpen+'">'+(c[2]==="Assets"?"Underwriting logic":"[View Underwriting Logic]")+'</button>'+(rlgOpen?body(c[2]):"");
       w.hidden=false;
     });
   }
   function renderLdLogic(){
-    var w=$("rlgWrapD");if(!w)return;
+    var w=$("rlgWrapD");if(!w)return;w.hidden=true;w.innerHTML="";return;
     var sp=function(c,t){return '<span class="'+c+'">'+t+'</span>'},inc=lastIncome||0,t=Math.round(inc*0.5);
     var m=sp("c","// large deposit")+'\nlarge_deposit = deposit > 50% x gross_monthly_income';
     if(t>0)m+='\nthreshold     = 50% x '+sp("v",usd.format(inc))+' = '+sp("r",usd.format(t));
