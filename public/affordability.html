@@ -174,7 +174,7 @@ h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.06;letter-spacing:-.03em;margi
 .calc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:36px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.w{grid-column:1/-1}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid.gend{align-items:end}
 label{font-size:.95rem;font-weight:500;color:var(--muted)}
 input,select{font:500 1.05rem "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;width:100%}
 .k{font-size:.95rem;color:var(--muted)}
@@ -211,7 +211,7 @@ input,select{font:500 1.05rem "Bricolage Grotesque",sans-serif;color:var(--ink);
 .asub{margin:4px 0 0;font:500 .82rem var(--ui);font-variant-numeric:tabular-nums;color:var(--muted)}
 .abody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .ar2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 12px}
-.ar2 select{font-size:.95rem!important;text-overflow:ellipsis;padding-right:26px}
+.ar2 select{font-size:.95rem!important;text-overflow:ellipsis;padding-right:26px}.ar2.lq{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}@media (max-width:520px){.ar2.lq{grid-template-columns:1fr}}
 .ar2 .ro{box-sizing:border-box;height:44px;min-height:44px;padding:0 12px;border-radius:6px!important;font-size:1.05rem;line-height:1;display:flex;align-items:center;font-variant-numeric:tabular-nums;font-weight:700;background:#F1F5F9;border:1px solid var(--line)}
 .aSum{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 6px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#F8FAFC;font:500 .85rem var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}.aSum .editlink{margin-left:auto}
 .aacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}.aacts .rlgwrap{flex-basis:100%}
@@ -585,7 +585,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <!-- Retirement / SS / Pension -->
       <div class="source" id="srcRetirement" hidden>
         <div class="docbox incbox"><div class="dtx"><b>Have a Social Security award letter or pension letter? Upload it to pre-fill.</b><span>PDF only. Read on your device and never uploaded. Only the benefit amounts are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-docben="">Upload award letter</button><input type="file" data-docbenfile="" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>
-        <div class="grid">
+        <div class="grid gend">
           <div class="f"><label for="retAmt">Gross Retirement/Social Security/Pension income ($)</label><input id="retAmt" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 2500"></div>
           <div class="f"><label for="retFreq">Paid</label>
             <select id="retFreq">
@@ -617,7 +617,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
             <div class="f" id="nontaxAmtField" hidden><label for="nontaxAmt">Non-taxable amount ($/month)</label><input id="nontaxAmt" type="number" inputmode="decimal" min="0" step="25" value="0"></div>
             <div class="f"><label for="grossUp">Gross-up rate (%)</label><input id="grossUp" type="number" inputmode="decimal" min="0" max="50" step="1" value="25"></div>
           </div>
-          <p class="k" style="margin:10px 0 0">Conventional guidelines commonly allow grossing up non-taxable income by around 25%; FHA often uses 15%. Ask your lender which they'll apply.</p>
+          <p class="k" style="margin:10px 0 0"><button type="button" class="editlink" data-guide="g">Gross-up guidance</button></p>
         </div>
         <p class="srctotal" id="retirementTotal"></p>
       </div>
@@ -1070,6 +1070,9 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <p><b>Supported forms.</b> Pay stubs, Form 1040, Schedule C, Schedule E, K-1 (1065 and 1120-S), Form 1120, IRS tax transcripts, and Social Security or pension award letters. Up to 6 PDFs at a time.</p>
       <p><b>W-2 forms.</b> A W-2 on its own is not read yet. Enter box 1 wages under Employment income, or upload an IRS wage and income transcript.</p>
       <p><b>Privacy.</b> Files are read in your browser’s local memory and never uploaded. Only income and add-back figures are used, never your name, address, SSN or account numbers, and you check every number before it applies.</p></div></div>
+    <div class="gds" data-sec="g"><button type="button" aria-expanded="false">G. Non-taxable income &amp; gross-up</button><div class="gdc" hidden>
+      <p><b>Gross-up.</b> Income that is not taxed, such as some Social Security or VA benefits, can be counted at a higher amount, because you keep all of it. Lenders add that extra amount back (grossed up).</p>
+      <p><b>Typical rates.</b> Conventional guidelines commonly allow grossing up non-taxable income by around 25%; FHA often uses 15%. Ask your lender which they'll apply.</p></div></div>
     <div class="gds" data-sec="d"><button type="button" aria-expanded="false">D. PITIA &amp; UPB rules</button><div class="gdc" hidden>
       <p><b>PITIA.</b> The full monthly payment: principal, interest, taxes, insurance and any HOA dues.</p>
       <p><b>Credit report payments.</b> A credit report usually shows principal and interest only. Add the monthly property taxes, insurance and HOA dues to make it the full payment (PITIA). If it already includes them, leave it as it is.</p>
@@ -1423,7 +1426,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
   function retirementHtml(p){
     return ''
       +'<div class="docbox incbox"><div class="dtx"><b>Have a Social Security award letter or pension letter? Upload it to pre-fill.</b><span>PDF only. Read on your device and never uploaded. Only the benefit amounts are used, never your SSN, name or account numbers. You check every number first.</span></div><button type="button" class="bubble" data-docben="'+p+'">Upload award letter</button><input type="file" data-docbenfile="'+p+'" accept="application/pdf,.pdf" hidden></div><div aria-live="polite"></div>'
-      +'<div class="grid">'
+      +'<div class="grid gend">'
       +'<div class="f"><label for="'+p+'retAmt">Gross Retirement/Social Security/Pension income ($)</label><input id="'+p+'retAmt" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 2500"></div>'
       +'<div class="f"><label for="'+p+'retFreq">Paid</label><select id="'+p+'retFreq">'
       +'<option value="annual">Annually</option><option value="monthly" selected>Monthly</option>'
@@ -2108,7 +2111,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       +'<div class="f" id="'+t+'PaidField" hidden style="margin:0 0 12px"><label for="'+t+'Paid">Has this been paid and cleared?</label><select id="'+t+'Paid"><option value="no">Not yet paid</option><option value="yes">Yes, paid and cleared</option></select></div>'
       +'<div class="f" id="'+t+'GiftDepField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift received and deposited?</span><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftDep" value="no">No</label></div></div>'
       +'<div class="f" id="'+t+'GiftCloseField" hidden style="margin:0 0 12px"><div class="rdorow"><span class="rdolab">Gift to be received at closing?</span><label class="rdo"><input type="radio" name="'+t+'GiftClose" value="yes">Yes</label><label class="rdo"><input type="radio" name="'+t+'GiftClose" value="no">No</label></div></div>'
-      +'<div id="'+t+'LiqField" hidden><div class="ar2">'
+      +'<div id="'+t+'LiqField" hidden><div class="ar2 lq">'
       +'<div class="f"><label for="'+t+'LMode">Liquidation plan</label><select id="'+t+'LMode"><option value="none">Do not count it as liquid</option><option value="pct">Count a % of the balance</option><option value="amt">Count a dollar amount</option></select></div>'
       +'<div class="f"><label for="'+t+'RPct">Reserve haircut (%)</label><input id="'+t+'RPct" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="e.g. 70"></div></div>'
       +'<div class="ar2" id="'+t+'LValF" hidden><div class="f"><label for="'+t+'LVal" id="'+t+'LValL">Percent of balance (%)</label><input id="'+t+'LVal" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></div></div>'
@@ -2184,6 +2187,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
     applyPay:function(o,P){P=P||"";docApi.srcOn("employment",P);$(P+"wageFreq").value=o.freq;docFire($(P+"wageFreq"));$(P+"wageAmt").value=o.amount;docFire($(P+"wageAmt"));docMark("pay",P,[P+"wageFreq",P+"wageAmt"]);recompute()},
     applyBenefit:function(o,P){
       P=P||"";docApi.srcOn("retirement",P);var ids=[P+"retFreq",P+"retAmt"];
+      var wa=$(P+"wageAmt");if(wa&&!(parseFloat(wa.value)>0)){var eb=P?document.querySelector('.bubble[data-srcn="employment"][data-prefix="'+P+'"]'):document.querySelector('.bubble[data-src="employment"]');if(eb&&eb.getAttribute("aria-pressed")==="true")eb.click()} // unused default Employment box would only show $0.00
       $(P+"retFreq").value="monthly";docFire($(P+"retFreq"));$(P+"retAmt").value=o.amount;docFire($(P+"retAmt"));
       var yn=document.querySelector('input[name="'+P+'nontax"][value="'+(o.nontax?"yes":"no")+'"]');if(yn){yn.checked=true;docFire(yn)}
       if(o.nontax){var md=document.querySelector('input[name="'+P+'nontaxMode"][value="pct"]');if(md){md.checked=true;docFire(md)}
@@ -2471,6 +2475,20 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
   $("rowReserves").addEventListener("change",function(){recompute()});
   var resInfo={months:0};
   function asSum(t,tot,sub){$(t+"Tot").textContent=tot;var e=$(t+"Sub");e.textContent=sub;e.hidden=false}
+  function fitSelects(){ // shrink long option text so the chosen plan is fully readable
+    var sp=document.createElement("span");document.body.appendChild(sp);
+    document.querySelectorAll('select[id$="LMode"]').forEach(function(sel){
+      if(!sel.offsetWidth)return;
+      sel.style.removeProperty("font-size");var cs=getComputedStyle(sel);
+      var base=parseFloat(cs.fontSize)||15,avail=sel.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-44;
+      var txt=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:"",sz=base;
+      sp.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:"+cs.fontFamily+";font-weight:"+cs.fontWeight+";font-style:"+cs.fontStyle+";letter-spacing:"+cs.letterSpacing+";";sp.textContent=txt;
+      for(;sz>11;sz-=.5){sp.style.fontSize=sz+"px";if(sp.offsetWidth<=avail)break}
+      if(sz<base)sel.style.setProperty("font-size",sz+"px","important");
+    });
+    document.body.removeChild(sp);
+  }
+  window.__fitSel=fitSelects;window.addEventListener("resize",fitSelects);document.addEventListener("change",function(e){if(e.target&&/LMode$/.test(e.target.id||""))setTimeout(fitSelects,0)});
   function assetsCalc(){
     var liq=0,non=0,nonR=0,earn=0,earnNo=0,giftC=0,giftD=0,giftNo=0,items=[];
     assetLines.forEach(function(id){
@@ -2901,7 +2919,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
     rentalLoss=0;rentalLossItems=[];
     subjectSync();
     ownedCalc();
-    assetsCalc();
+    assetsCalc();try{window.__fitSel();setTimeout(window.__fitSel,60)}catch(e){}
     ldepUpdate();
     derogUpdate();
     flagsUpdate();
