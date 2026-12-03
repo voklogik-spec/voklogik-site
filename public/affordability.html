@@ -476,7 +476,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
 #gdDr .gdb{overflow:auto;padding:0 0 20px;flex:1}
 #gdDr .gds{border-bottom:1px solid #1E293B}#gdDr .gds>button{width:100%;text-align:left;background:none;border:0;padding:14px 20px;font:500 .8rem "Geist Mono",ui-monospace,monospace;color:#fff;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
 #gdDr .gds>button:after{content:"+";color:#64748B}#gdDr .gds>button[aria-expanded=true]:after{content:"\2212";color:#38BDF8}#gdDr .gds>button[aria-expanded=true]{box-shadow:inset 2px 0 #0EA5E9}
-#gdDr .gdc{padding:0 20px 14px;font:400 .8rem/1.7 "Geist Mono",ui-monospace,monospace;color:#E2E8F0}#gdDr .gdc[hidden]{display:none}#gdDr .gdc p{margin:0 0 10px}#gdDr .gdc b{color:#fff;font-weight:600}
+#gdDr .gds[data-sec="h"]{display:none}#gdDr.gd-solo .gds{display:none}#gdDr.gd-solo .gds[data-sec="h"]{display:block;border-bottom:0}#gdDr.gd-solo .gds[data-sec="h"]>button{display:none}#gdDr.gd-solo .gds[data-sec="h"] .gdc{padding-top:18px}#gdDr .gdsub{color:#94A3B8}#gdDr .gdf{background:#0B1220;border:1px solid #1E293B;padding:10px 12px;color:#fff}#gdDr .gdc{padding:0 20px 14px;font:400 .8rem/1.7 "Geist Mono",ui-monospace,monospace;color:#E2E8F0}#gdDr .gdc[hidden]{display:none}#gdDr .gdc p{margin:0 0 10px}#gdDr .gdc b{color:#fff;font-weight:600}
 #gdDr .gdc a{color:#38BDF8}
 </style><style>.rowflags b.no,.arowsub b.no,.arowsub .no{color:#0369A1!important}</style><style>@media screen{html.vk-simple #rowOwned:not(:has(#ownedList>*)),html.vk-simple #rowAssets,html.vk-simple #rowReserves,html.vk-simple #rowCash,html.vk-simple #rowLiq{display:none!important}}</style><script type="application/ld+json">
 {
@@ -902,7 +902,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <span class="rowright"><span class="rowvalue" id="cashSummary">Not set</span><span class="chev">&#9662;</span></span>
     </button>
     <div class="rowbody">
-      <p class="k" style="margin:0 0 14px">What you would bring to closing: the down payment balance plus estimated points and fees, less any earnest money you have already paid and cleared, any gift to be received at closing, and any seller or closing credit. These are estimates for planning only.</p>
+      <p class="k" style="margin:0 0 14px"><button type="button" class="editlink" data-guide="h"><span class="hb">How this number is calculated</span><span class="uw">Closing cost assumptions</span></button></p>
       <div class="grid">
         <div class="f"><label for="feePct">Estimated points and fees (% of loan amount)</label>
           <select id="feePct"><option value="2">2%</option><option value="2.5">2.5%</option><option value="3" selected>3%</option><option value="3.5">3.5%</option><option value="4">4%</option><option value="4.5">4.5%</option><option value="5">5%</option></select><p class="k feehint" id="feeHint" style="margin:6px 0 0;font-size:.85rem" aria-live="polite"><span data-p="2" hidden><span class="hb">Best for larger loans ($400k+), no discount points, or low-tax areas.</span><span class="uw">Low-fee baseline; assumes zero points and minimal escrow reserves.</span></span><span data-p="2.5" hidden><span class="hb">A middle estimate, between the 2% and 3% cases above.</span><span class="uw">Interpolates between the 2% and 3% assumptions.</span></span><span data-p="3" hidden><span class="hb">Typical ballpark for most standard home loans with zero points.</span><span class="uw">Standard conventional baseline (est. Sections A&ndash;G); zero points.</span></span><span data-p="3.5" hidden><span class="hb">A middle estimate, between the 3% and 4% cases above.</span><span class="uw">Interpolates between the 3% and 4% assumptions.</span></span><span data-p="4" hidden><span class="hb">Good cushion if you&rsquo;re buying a discount point or closing in a high-tax area.</span><span class="uw">Accounts for ~1 discount point, higher transfer taxes, or larger tax reserves.</span></span><span data-p="4.5" hidden><span class="hb">A middle estimate, between the 4% and 5% cases above.</span><span class="uw">Interpolates between the 4% and 5% assumptions.</span></span><span data-p="5" hidden><span class="hb">Safe ceiling for FHA/VA upfront fees, multiple points, or smaller loans.</span><span class="uw">Conservative buffer for FHA UFMIP/VA funding fees, points, or loans &lt;$200k.</span></span><span id="feeSmall" hidden style="display:block;margin-top:4px"><span class="hb">Heads up: Fixed fees (appraisal, title) often make smaller loans closer to 4%&ndash;5%.</span><span class="uw">Note: Fixed third-party fees typically push loans under $200k toward 4%&ndash;5%.</span></span></p></div>
@@ -914,8 +914,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
         <div class="f" id="credValF" hidden><label for="credVal" id="credValL">Credit (% of purchase price)</label><input id="credVal" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 3"></div>
       </div>
       <div id="cashOut" style="margin-top:14px"></div>
-      <p class="k" style="margin:10px 0 0">Points, lender fees, title and settlement charges, prepaid taxes and insurance, and escrow deposits are commonly around 2% to 5% of the loan amount. Your Loan Estimate shows the real figures. On a refinance, fees can often be rolled into the new loan. Add earnest money and gift funds under Total Assets. <button type="button" class="editlink" data-guide="h"><span class="hb">How this number is calculated</span><span class="uw">Closing cost assumptions</span></button></p>
-      <button type="button" class="editlink" id="cashDone" style="margin-top:14px">Done &#8594;</button>
+            <button type="button" class="editlink" id="cashDone" style="margin-top:14px">Done &#8594;</button>
     </div>
   </div>
 
@@ -1080,7 +1079,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       <p><b>Where payments count.</b> The payment on each property counts as a monthly debt, unless it is already netted inside a complete Schedule E or figured on its own card under Form 1038.</p></div></div>
     <div class="gds" data-sec="h"><button type="button" aria-expanded="false">H. Cash required at closing</button><div class="gdc" hidden>
       <div class="hb">
-        <p>Planning estimate only&mdash;your official Loan Estimate (LE) will show exact numbers.</p>
+        <p class="gdsub">Planning estimate only&mdash;your official Loan Estimate (LE) will show exact numbers.</p>
         <p><b>How this number is calculated</b></p>
         <p>Your cash to close combines your remaining down payment plus estimated closing costs (typically 2% to 5% of your loan amount), minus any credits or deposits you&rsquo;ve already paid.</p>
         <p><b>What&rsquo;s included in the 2%&ndash;5% estimate?</b></p>
@@ -1088,13 +1087,21 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
         <p>&bull; <b>Discount Points (Optional):</b> Upfront fees paid to lower your interest rate (1 point = 1% of the loan amount).</p>
         <p>&bull; <b>Prepaid Interest &amp; Insurance:</b> Daily interest from your closing date to the end of the month, plus your first full year of homeowners insurance.</p>
         <p>&bull; <b>Initial Escrow Deposits:</b> A 2- to 6-month reserve cushion for property taxes and insurance so your lender can pay those bills when they come due.</p>
+        <p><b>Notes</b></p>
+        <p>What you would bring to closing: the down payment balance plus estimated points and fees, less any earnest money you have already paid and cleared, any gift to be received at closing, and any seller or closing credit. These are estimates for planning only.</p>
+        <p>Points, lender fees, title and settlement charges, prepaid taxes and insurance, and escrow deposits are commonly around 2% to 5% of the loan amount. Your Loan Estimate shows the real figures. On a refinance, fees can often be rolled into the new loan. Add earnest money and gift funds under Total Assets.</p>
       </div>
       <div class="uw">
-        <p>Preliminary liquidity check; reconcile against the Loan Estimate (LE) or Closing Disclosure (CD).</p>
+        <p class="gdsub">Preliminary liquidity check; reconcile against the Loan Estimate (LE) or Closing Disclosure (CD).</p>
+        <p><b>Calculation Methodology</b></p>
+        <p class="gdf">Cash Still Needed = (Purchase Price &minus; First Mortgage) + Est. Points &amp; Fees &minus; Seller/Closing Credits</p>
         <p><b>What the 2%&ndash;5% Placeholder Covers</b></p>
         <p>&bull; <b>Origination &amp; Third-Party Charges (Sections A&ndash;C &amp; E):</b> Lender fees, discount points, appraisal, title/settlement, and government recording/transfer fees.</p>
         <p>&bull; <b>Prepaids &amp; Initial Escrow (Sections F &amp; G):</b> Per-diem prepaid interest, 12-month hazard insurance premium, and initial tax/insurance impound reserves (subject to RESPA aggregate adjustment).</p>
         <p>&bull; <b>Program Upfront Fees:</b> Does not auto-add FHA UFMIP (1.75%) or VA Funding Fees unless factored into your selected percentage or custom dollar override.</p>
+        <p><b>Notes</b></p>
+        <p>What you would bring to closing: the down payment balance plus estimated points and fees, less any earnest money you have already paid and cleared, any gift to be received at closing, and any seller or closing credit. These are estimates for planning only.</p>
+        <p>Points, lender fees, title and settlement charges, prepaid taxes and insurance, and escrow deposits are commonly around 2% to 5% of the loan amount. Your Loan Estimate shows the real figures. On a refinance, fees can often be rolled into the new loan. Add earnest money and gift funds under Total Assets.</p>
       </div></div></div>
     <div class="gds" data-sec="c"><button type="button" aria-expanded="false">C. Rental income &amp; Form 1038 rules</button><div class="gdc" hidden>
       <p><b>Property-by-property calculation.</b> Each rental property is calculated individually: qualifying monthly rent minus full monthly PITIA.</p>
@@ -3937,7 +3944,7 @@ body.gdstd #gdOv,body.gdstd #gdDr{position:fixed;top:0;height:100%}
       dr.style.top=top+"px";dr.style.height=hh+"px";}catch(e){}
   }
   function sec(k){document.querySelectorAll("#gdDr .gds").forEach(function(s){var on=s.getAttribute("data-sec")===k;s.firstElementChild.setAttribute("aria-expanded",on);s.lastElementChild.hidden=!on})}
-  function openG(k,from){last=from||document.activeElement;sec(k);var gt=document.getElementById("gdTitle");gt.innerHTML=k==="h"?'<span class="hb">Understanding Your Cash Required at Closing</span><span class="uw">Cash-to-Close &amp; Closing Cost Assumptions</span>':"Debt &amp; Rental Entry Guide";ov.hidden=false;dr.hidden=false;place();dr.querySelector(".gdb").scrollTop=0;document.getElementById("gdClose").focus()}
+  function openG(k,from){last=from||document.activeElement;sec(k);dr.classList.toggle("gd-solo",k==="h");var gt=document.getElementById("gdTitle");gt.innerHTML=k==="h"?'<span class="hb">Understanding Your Cash Required at Closing</span><span class="uw">Cash-to-Close &amp; Closing Cost Assumptions</span>':"Debt &amp; Rental Entry Guide";ov.hidden=false;dr.hidden=false;place();dr.querySelector(".gdb").scrollTop=0;document.getElementById("gdClose").focus()}
   function closeG(){ov.hidden=true;dr.hidden=true;if(last&&last.focus)try{last.focus()}catch(e){}}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-guide]");if(b){e.preventDefault();openG(b.getAttribute("data-guide"),b);return}
     var h=e.target.closest&&e.target.closest("#gdDr .gds>button");if(h){var s=h.parentNode,o=h.getAttribute("aria-expanded")==="true";h.setAttribute("aria-expanded",!o);s.lastElementChild.hidden=o}});
